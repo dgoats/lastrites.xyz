@@ -117,7 +117,11 @@ function wake(){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return
  /* phosphor green; light-dark follows the hero, which is black in light mode and pale in dark mode */
  const cols=["light-dark(#00ff41,#008f11)","light-dark(#00d936,#00a82d)","light-dark(#5cff8a,#0b6e25)","light-dark(#00ff9c,#00703a)"];
  document.querySelectorAll("#ledger .cell:not([data-s=found]):not([data-s=sent]):not([data-s=gone])").forEach(c=>{if(Math.random()<.75){c.style.setProperty("--d",(Math.random()*3.5).toFixed(2)+"s");c.style.setProperty("--fc",cols[Math.floor(Math.random()*cols.length)]);c.classList.add("fl");c.addEventListener("animationend",()=>c.classList.remove("fl"),{once:true})}});
- const cv=$("swirl");if(!cv||!cv.getContext)return;const W=innerWidth,H=innerHeight,dpr=Math.min(2,devicePixelRatio||1);cv.width=W*dpr;cv.height=H*dpr;const x=cv.getContext("2d");x.scale(dpr,dpr);
+}
+/* the swarm of data glyphs: for now only on arriving at About (Dylan) */
+let swarmOn=false;
+function swarm(){if(swarmOn||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+ const cv=$("swirl");if(!cv||!cv.getContext)return;swarmOn=true;const W=innerWidth,H=innerHeight,dpr=Math.min(2,devicePixelRatio||1);cv.width=W*dpr;cv.height=H*dpr;const x=cv.getContext("2d");x.scale(dpr,dpr);
  const L0=$("ledger"),rc=v=>{const e=document.createElement("i");e.style.color=v;L0.appendChild(e);const c=getComputedStyle(e).color;e.remove();return c};
  const PAL=["rgb(226,220,208)","#b5835a","#c9a66b","#a0604a","#8e8a80","#9a9478","rgb(190,186,178)"],GT=["0","1","·",".","…",":","?","??","???","?!","#","%","$","&","@","*","/","_","a","e","k","m","q","r","x","z","A","D","K","R","X","LOL","OMFG","BRB","AMA","IDK","ROTFL","TL;DR","IRL","FOMO","SMH","IMHO","FWIW","AFK","WTF","NVM","TTYL","GG","lol","sus","ok boomer","rip","no cap","fr","404","NaN","null","undefined"],GE=["💀","👻","🔥","👀","🫠","🤡","💾","⚰️","✨","🕯️","📱","💻","🖥️","⌚","📷","🎧","🕹️","💿","📼","🖨️","🔌","🛰️","📟","📠","☎️","🖱️","⌨️","🔋","📡"];
  const N=Math.min(130,Math.round(W*H/2600)),R=Math.random;
@@ -140,7 +144,7 @@ function wake(){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return
    p.x+=p.vx;p.y+=p.vy;
    const fin=Math.min(1,Math.max(0,(t-p.d)/1.6)),fout=leave?Math.max(0,1-(t-p.l)/1.8):1;
    x.globalAlpha=p.o*fin*fout;x.fillStyle=p.c;x.font=(p.g.length>3?p.s*.8:p.s).toFixed(0)+"px ui-monospace,Menlo,monospace";x.fillText(p.g,p.x,p.y)}
-  if(now-t0<T)requestAnimationFrame(f);else{x.clearRect(0,0,W,H);cv.classList.remove("on")}}
+  if(now-t0<T)requestAnimationFrame(f);else{x.clearRect(0,0,W,H);cv.classList.remove("on");swarmOn=false}}
  requestAnimationFrame(f)}
 function renderLedger(){
  const L=$("ledger");
@@ -249,6 +253,7 @@ function renderAll(){renderUrn();renderLedger();renderBrokers();renderWeb();rend
 
 const views=["you","gone","web","accounts","brokers","letters","urn","about","faq"];
 function route(){let h=location.hash.slice(1);if(!views.includes(h))h=S.consent?"brokers":"you";
+ if(h==="about")setTimeout(swarm,300);
  views.forEach(v=>$("v-"+v).hidden=v!==h);$("gallery").hidden=h!=="urn"||!galOn();if(!KEEP&&$("consent-sheet")&&h!=="faq")$("consent-sheet").hidden=false;
  document.querySelectorAll("#tabs a").forEach(a=>{if(a.getAttribute("href")==="#"+h)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")})}
 /* every tab and next-step link lands at the top of its section, just under the sticky menu */

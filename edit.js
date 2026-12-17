@@ -8,7 +8,11 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(edits))}catch(e){}ba
 const norm=s=>String(s||"").replace(/\s+/g," ").trim();
 
 /* the page as written in index.html, to tell typed-in text from text the code makes */
-let SRC="";fetch("index.html",{cache:"no-store"}).then(r=>r.text()).then(t=>{SRC=norm(new DOMParser().parseFromString(t,"text/html").body.textContent)}).catch(()=>{});
+let SRC="";fetch("index.html",{cache:"no-store"}).then(r=>r.text()).then(t=>{SRC=norm(new DOMParser().parseFromString(t,"text/html").body.textContent);dropApplied()}).catch(()=>{});
+/* edits already published on the live site drop out of the list by themselves */
+function dropApplied(){const has=x=>{x=norm(x);return !!x&&SRC.includes(x.slice(0,120))};
+ const keep=edits.filter(e=>{if(e.gen){let el=null;try{el=document.querySelector(e.path)}catch(x){}return !(el&&norm(el.innerText)===norm(e.now)&&!el.dataset.edDone)}return !(has(e.now)&&!has(e.was))});
+ if(keep.length!==edits.length){edits=keep;save()}}
 
 const css=document.createElement("style");css.textContent=`
 body.ed-on [data-ed]{outline:2px dashed #3fe07a;outline-offset:3px;border-radius:4px}
@@ -22,11 +26,11 @@ body.ed-on [data-ed-done]{box-shadow:inset 3px 0 0 #3fe07a}
 body.ed-on{padding-bottom:90px}`;
 document.head.appendChild(css);
 
-let on=true;
+let on=true,armed=false,armT=null;
 const b=document.createElement("div");b.id="ed-bar";document.body.appendChild(b);
 function bar(){b.innerHTML=`<b>Edit mode · ${edits.length} change${edits.length===1?"":"s"}</b>
  <button id="ed-tog" class="${on?"on":""}">${on?"Editing":"Browsing"}</button>
- <button id="ed-copy">Copy changes</button><button id="ed-clear">Clear</button><button id="ed-exit">Exit</button>`;
+ <button id="ed-copy">Copy changes</button><button id="ed-clear">${armed?"Tap again to clear all":"Clear"}</button><button id="ed-exit">Exit</button>`;
  document.body.classList.toggle("ed-on",on)}
 bar();
 
@@ -75,16 +79,16 @@ document.addEventListener("click",e=>{if(!on)return;const t=e.target;
 
 /* put saved edits back on the page when it is drawn again */
 function reapply(){for(const e of edits){let el=null;try{el=document.querySelector(e.path)}catch(x){}if(el&&norm(el.innerText)===norm(e.was)){el.innerText=e.now;el.dataset.edDone=""}}}
-addEventListener("hashchange",()=>setTimeout(reapply,50));setTimeout(reapply,300);
+addEventListener("hashchange",()=>setTimeout(reapply,50));setTimeout(()=>{reapply();if(SRC)dropApplied()},300);
 
 function report(){const head=`Last Rites text changes (${edits.length})\n`;
  return head+edits.map((e,i)=>`\n${i+1}. ${e.where}${e.gen?" (made by app.js)":""}\nWas: "${norm(e.was)}"\nNow: "${norm(e.now)}"`).join("\n")}
-b.addEventListener("click",async e=>{const id=e.target.id;
+b.addEventListener("click",async e=>{const bt=e.target.closest&&e.target.closest("button");const id=bt?bt.id:"";
  if(id==="ed-tog"){finish();on=!on;bar()}
  if(id==="ed-copy"){finish();if(!edits.length)return;const txt=report();
-  try{await navigator.clipboard.writeText(txt);e.target.textContent="Copied"}catch(x){
+  try{await navigator.clipboard.writeText(txt);bt.textContent="Copied"}catch(x){
    const o=document.createElement("div");o.id="ed-out";o.innerHTML=`<p>Select all and copy:</p><textarea readonly></textarea><p><button>Close</button></p>`;o.querySelector("textarea").value=txt;
    o.querySelector("button").onclick=()=>o.remove();document.body.appendChild(o);o.querySelector("textarea").select()}}
- if(id==="ed-clear"){if(e.target.dataset.arm){edits=[];save();location.reload()}else{e.target.dataset.arm="1";e.target.textContent="Tap again to clear all"}}
+ if(id==="ed-clear"){if(armed){armed=false;edits=[];try{localStorage.removeItem(KEY)}catch(x){}location.reload()}else{armed=true;clearTimeout(armT);armT=setTimeout(()=>{armed=false;bar()},5000);bar()}}
  if(id==="ed-exit"){finish();location.href=location.pathname+location.hash}});
 })();

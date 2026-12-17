@@ -416,7 +416,7 @@ function urnSVG(P,n,t,o){o=o||{};const u="u"+(urnN++);const c=200,{mw,bw,by,fw,f
  ${mouth}</g></g>`;
  if(o.bare)return shape;
  return `${o.forFile?`<rect width="400" height="640" fill="#ffffff"/>`:""}${shape}
- <text x="200" y="524" text-anchor="middle" font-family="${serif}" font-size="22" fill="${ink}">Here lie the data of ${esc(o.name||"a data body")}</text>
+ <text x="200" y="524" text-anchor="middle" font-family="${serif}" font-size="22" fill="${ink}">Here lie the data of ${esc(o.name||"an unknown data body")}</text>
  <text x="200" y="552" text-anchor="middle" font-family="${serif}" font-size="16" font-style="italic" fill="${ink}" opacity=".7">${esc(n===t?"wholly laid to rest":`${n} of ${t} traces erased`)}</text>
  ${o.dates?`<text x="200" y="580" text-anchor="middle" font-family="${serif}" font-size="13" fill="${ink}" opacity=".55">${esc(o.dates)}</text>`:""}
  <text x="200" y="614" text-anchor="middle" font-family="${serif}" font-size="12" letter-spacing="2" fill="${ink}" opacity=".45">LAST RITES</text>`}

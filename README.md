@@ -58,3 +58,11 @@ The data broker list is adapted from Yael Grauer's
 [Big Ass Data Broker Opt-Out List](https://github.com/yaelwrites/Big-Ass-Data-Broker-Opt-Out-List)
 (CC BY-NC-SA 4.0), so *Last Rites* is non-commercial and is shared under the same licence,
 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). © 2026 Dylan Gauthier.
+
+## Editing text
+
+Open https://lastrites.xyz/?edit to turn on edit mode (only for whoever opens that address; visitors never
+load `edit.js`). Tap any text to change it, then press **Copy changes** for a list of every change with
+where it is, what it was and what it is now. Changes stay in that browser until copied or cleared; nothing is
+saved to the site until the list is applied to `index.html` (page text) or `app.js` (text the code makes,
+marked "made by app.js").

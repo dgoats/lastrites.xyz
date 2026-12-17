@@ -494,3 +494,5 @@ renderAll();route();
 $("dl-urn").hidden=false;
 loadGallery();
 }
+/* ?edit in the address loads the text editor (edit.js); visitors never get it */
+if(/[?&]edit\b/.test(location.search)){const s=document.createElement("script");s.src="edit.js";document.body.appendChild(s)}

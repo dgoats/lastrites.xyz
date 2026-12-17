@@ -28,10 +28,14 @@ document.head.appendChild(css);
 
 let on=true,armed=false,armT=null;
 const b=document.createElement("div");b.id="ed-bar";document.body.appendChild(b);
-function bar(){b.innerHTML=`<b>Edit mode · ${edits.length} change${edits.length===1?"":"s"}</b>
- <button id="ed-tog" class="${on?"on":""}">${on?"Editing":"Browsing"}</button>
- <button id="ed-copy">Copy changes</button><button id="ed-clear">${armed?"Tap again to clear all":"Clear"}</button><button id="ed-exit">Exit</button>`;
+/* the bar is built once and only relabelled, so a tap is never lost to a rebuild */
+b.innerHTML=`<b></b><button id="ed-tog"></button><button id="ed-copy">Copy changes</button><button id="ed-clear"></button><button id="ed-exit">Exit</button>`;
+function bar(){b.querySelector("b").textContent=`Edit mode · ${edits.length} change${edits.length===1?"":"s"}`;
+ const t=b.querySelector("#ed-tog");t.className=on?"on":"";t.textContent=on?"Editing":"Browsing";
+ b.querySelector("#ed-clear").textContent=armed?"Tap again to clear all":"Clear";
  document.body.classList.toggle("ed-on",on)}
+/* keep the text being edited from losing focus before the button acts */
+["mousedown"].forEach(ev=>b.addEventListener(ev,e=>{if(e.target.closest("button"))e.preventDefault()},{passive:false}));
 bar();
 
 /* where an element sits: tab, section heading, and which paragraph */
@@ -86,7 +90,7 @@ function report(){const head=`Last Rites text changes (${edits.length})\n`;
 b.addEventListener("click",async e=>{const bt=e.target.closest&&e.target.closest("button");const id=bt?bt.id:"";
  if(id==="ed-tog"){finish();on=!on;bar()}
  if(id==="ed-copy"){finish();if(!edits.length)return;const txt=report();
-  try{await navigator.clipboard.writeText(txt);bt.textContent="Copied"}catch(x){
+  try{await navigator.clipboard.writeText(txt);bt.textContent="Copied";setTimeout(()=>bt.textContent="Copy changes",2500)}catch(x){
    const o=document.createElement("div");o.id="ed-out";o.innerHTML=`<p>Select all and copy:</p><textarea readonly></textarea><p><button>Close</button></p>`;o.querySelector("textarea").value=txt;
    o.querySelector("button").onclick=()=>o.remove();document.body.appendChild(o);o.querySelector("textarea").select()}}
  if(id==="ed-clear"){if(armed){armed=false;edits=[];try{localStorage.removeItem(KEY)}catch(x){}location.reload()}else{armed=true;clearTimeout(armT);armT=setTimeout(()=>{armed=false;bar()},5000);bar()}}

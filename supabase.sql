@@ -1,6 +1,7 @@
 -- Last Rites urn gallery. Paste into Supabase > SQL Editor and press Run.
 -- Stores only an urn's shape, ash count and month. No names, no accounts.
--- The table is locked: the public key can only read the "gallery" view and call the two functions below.
+-- The public key can read urns (without owner_hash) and write only through the two functions below.
+-- Safe to run again.
 
 create extension if not exists pgcrypto with schema extensions;
 
@@ -13,11 +14,15 @@ create table if not exists public.urns (
   at text not null check (at ~ '^\d{4}-\d{2}$'),
   created timestamptz not null default now()
 );
-alter table public.urns enable row level security;   -- no policies: nobody reads or writes the table directly
+alter table public.urns enable row level security;
 revoke all on public.urns from anon, authenticated;
+-- Anyone may read urns, but never owner_hash. Nobody may write the table directly.
+grant select (id, p, n, t, at, created) on public.urns to anon, authenticated;
+drop policy if exists "anyone can read urns" on public.urns;
+create policy "anyone can read urns" on public.urns for select to anon, authenticated using (true);
 
--- What everyone can see: no owner_hash.
-create or replace view public.gallery as
+-- What everyone sees. security_invoker means the view obeys the rules above.
+create or replace view public.gallery with (security_invoker = on) as
   select id, p, n, t, at, created from public.urns;
 revoke all on public.gallery from anon, authenticated;
 grant select on public.gallery to anon, authenticated;

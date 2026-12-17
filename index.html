@@ -116,6 +116,8 @@ button,.btn{font:inherit;font-weight:500;min-height:44px;padding:9px 16px;border
 pre{white-space:pre-wrap;background:var(--soft);padding:16px;font:14px/1.5 ui-monospace,Menlo,monospace;max-width:80ch;overflow-x:auto}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:8px 40px}
 .links li{margin:6px 0}
+.fn{margin:1.4em 0;font-size:14px;color:var(--mute)}
+.fn-rule{border:0;border-top:1px solid var(--line);margin:0 0 1.4em;max-width:68ch}
 .note{font-size:14px;color:var(--mute);max-width:68ch}
 .sheet{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center}
 .sheet-in{background:var(--bg);color:var(--ink);max-width:640px;width:100%;padding:20px max(20px,env(safe-area-inset-left,0px)) max(24px,env(safe-area-inset-bottom,0px));border-radius:16px 16px 0 0;max-height:90vh;overflow:auto}
@@ -179,7 +181,9 @@ details{margin-top:16px}summary{cursor:pointer;min-height:44px;display:flex;alig
 <main>
 <section id="v-you" class="band"><div class="wrap">
  <h2>You and your data body</h2>
- <p>Your data body* is everything about you that lives online. Some of it is gathered and sold by data brokers, but much of it is the traces you leave of your online encounters: accounts, posts, photos, searches, where you’ve been and what you’ve bought, both online and irl, along with records others keep about you. It outlives you unless someone lays it to rest. *Critical Art Ensemble, 1995; see <a href="#about">About</a>.</p>
+ <p>Your data body* is everything about you that lives online. Some of it is gathered and sold by data brokers, but much of it is the traces you leave of your online encounters: accounts, posts, photos, searches, where you’ve been and what you’ve bought, both online and irl, along with records others keep about you. It outlives you unless someone lays it to rest.</p>
+ <p class="fn">*Critical Art Ensemble, 1995; see <a href="#about">About</a>.</p>
+ <hr class="fn-rule">
  <p>Start with the names, emails, phone numbers and places you’re connected to, including old ones. These notes will stay on this device.</p>
  <div class="gate">
   <label class="check"><input type="checkbox" id="consent"> <span>This is my data. I'll use this only for my own information, or for someone who has died whose affairs I'm handling.</span></label>

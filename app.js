@@ -128,7 +128,7 @@ function swarm(){if(swarmOn||matchMedia("(prefers-reduced-motion: reduce)").matc
  const P=Array.from({length:N},()=>{const a=R()*6.283;return {x:R()*W,y:R()*H,vx:Math.cos(a)*1.2,vy:Math.sin(a)*1.2,w:R()*6.283,g:R()<.18?GE[Math.floor(R()*GE.length)]:GT[Math.floor(R()*GT.length)],c:PAL[Math.floor(R()*PAL.length)],s:10+R()*13,o:.3+R()*.45,d:R()*1.8,l:7.2+R()*1.6}});
  let aa=R()*6.283;
  const T=10000,t0=performance.now();x.textAlign="center";x.textBaseline="middle";cv.classList.add("on");
- /* a murmuration: loose at first, the flocking pull builds, the flock swirls round a drifting centre, then lifts away */
+ /* a murmuration: loose at first, the flocking pull builds, the flock swirls round a drifting center, then lifts away */
  function f(now){const t=(now-t0)/1000;x.clearRect(0,0,W,H);
   const k=Math.min(1,t/4);aa+=.012;const ax=W*(.5+.28*Math.cos(aa)),ay=H*(.45+.22*Math.sin(aa*1.4));
   for(const p of P){

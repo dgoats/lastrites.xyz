@@ -26,7 +26,7 @@ dead serfs who are still counted on the census and still worth something on pape
 in the same kind of soul.
 
 *Last Rites* (2026) is a stand-alone work that continues that project. Six years on, the data body is
-heavier: data centres used about 415 TWh of electricity in 2024, and the IEA expects that to double by
+heavier: data centers used about 415 TWh of electricity in 2024, and the IEA expects that to double by
 2030. The last instructions borrow their title from the Egyptian Book of the Dead. "Data body" is
 Critical Art Ensemble's term (Ars Electronica, 1995).
 
@@ -54,11 +54,11 @@ talk to the Supabase gallery, so if you ever add an outside script, font or serv
   the public key can only read the `gallery` view and call `place_urn` / `remove_urn`. Until the keys are
   set, the gallery stays hidden and the rest of the site works as normal.
 
-## Credits and licence
+## Credits and license
 
 The data broker list is adapted from Yael Grauer's
 [Big Ass Data Broker Opt-Out List](https://github.com/yaelwrites/Big-Ass-Data-Broker-Opt-Out-List)
-(CC BY-NC-SA 4.0), so *Last Rites* is non-commercial and is shared under the same licence,
+(CC BY-NC-SA 4.0), so *Last Rites* is non-commercial and is shared under the same license,
 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). © 2026 Dylan Gauthier.
 
 ## Editing text

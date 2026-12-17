@@ -458,14 +458,14 @@ let toastT;const toast=m=>{const t=$("toast");t.textContent=m;t.classList.add("o
 /* storage: this browser only */
 const LK="deadsouls-v1";
 /* the shared urn gallery lives in Supabase; fill these in from Project Settings > API */
-const SB_URL="https://dqjgtazjntozqxsznybo.supabase.co",SB_KEY="__SUPABASE_ANON_KEY__";
+const SB_URL="https://dqjgtazjntozqxsznybo.supabase.co",SB_KEY="sb_publishable_o0jouWV0VzVtnPQxIZPrlw_0iX-vqJc";
 const GK="lastrites-gallery";
 const galOn=()=>!/^__/.test(SB_URL)&&!/^__/.test(SB_KEY);
 /* a random key made on this device: it proves the urn is yours, and is never tied to you */
 function galKey(){let o=null;try{o=JSON.parse(localStorage.getItem(GK)||"null")}catch(e){}
  if(!o||!o.k){const a=new Uint8Array(24);crypto.getRandomValues(a);o={k:Array.from(a,b=>b.toString(16).padStart(2,"0")).join(""),id:null};try{localStorage.setItem(GK,JSON.stringify(o))}catch(e){}}return o}
 function galSet(o){try{localStorage.setItem(GK,JSON.stringify(o))}catch(e){}}
-async function sb(path,opt){const r=await fetch(SB_URL+"/rest/v1/"+path,Object.assign({},opt,{headers:Object.assign({apikey:SB_KEY,Authorization:"Bearer "+SB_KEY,"Content-Type":"application/json"},(opt||{}).headers),referrerPolicy:"no-referrer",credentials:"omit"}));
+async function sb(path,opt){const r=await fetch(SB_URL+"/rest/v1/"+path,Object.assign({},opt,{headers:Object.assign({apikey:SB_KEY,"Content-Type":"application/json"},/^sb_/.test(SB_KEY)?{}:{Authorization:"Bearer "+SB_KEY},(opt||{}).headers),referrerPolicy:"no-referrer",credentials:"omit"}));
  if(!r.ok)throw new Error("gallery "+r.status);const t=await r.text();return t?JSON.parse(t):null}
 const rpc=(fn,args)=>sb("rpc/"+fn,{method:"POST",body:JSON.stringify(args)});
 async function galRemove(){const o=galKey();if(!galOn())return;await rpc("remove_urn",{secret:o.k});o.id=null;galSet(o)}

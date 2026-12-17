@@ -179,14 +179,14 @@ details{margin-top:16px}summary{cursor:pointer;min-height:44px;display:flex;alig
    <select id="p-where" name="where"><option value="us">United States, outside California</option><option value="ca">California</option><option value="eu">European Union</option><option value="uk">United Kingdom</option><option value="other">Somewhere else</option></select></div>
  </form>
  <div class="keep"><label for="keep-sel">How long should this browser keep these details?</label>
- <select id="keep-sel"><option value="session">For this visit only</option><option value="30d">For 30 days</option><option value="forever">Until I delete them</option></select></div>
+ <select id="keep-sel"><option value="session">For this visit only</option><option value="30d">For 30 days</option><option value="forever">Until I clear them</option></select></div>
  <p class="note" id="savenote"></p>
  <div id="drop" class="gate" hidden>
   <h3>Start with DROP</h3>
   <p>California's free Delete Request and Opt-out Platform sends one deletion request to every registered data broker in the state, 500 and counting. Do it first, then use this register for the sites it doesn't reach.</p>
   <p><a class="btn pri" href="https://consumer.drop.privacy.ca.gov" target="_blank" rel="noopener">Open DROP</a></p>
  </div>
- <p class="row" style="margin-top:20px"><a class="btn pri" href="#gone">Next: Post-Mortem</a><button class="reset" id="forget">Delete my data and reset</button></p>
+ <p class="row" style="margin-top:20px"><a class="btn pri" href="#gone">Next: Post-Mortem</a></p>
 </div></section>
 
 <section id="v-brokers" class="band" hidden><div class="wrap">
@@ -300,13 +300,14 @@ details{margin-top:16px}summary{cursor:pointer;min-height:44px;display:flex;alig
  <details><summary>Where is my information kept?</summary>
   <p>Only in this browser's local storage, on this device. It is not a cookie, and it is never sent to a server: not to us, and not to anyone else. When you first visit, you choose how long it stays: for this visit only, for 30 days after your last change, or until you delete it. You can change that on the You page.</p></details>
  <details><summary>Does my progress survive a reload?</summary>
-  <p>Yes, with any choice. "For this visit only" survives a reload but is erased when you close the page. "For 30 days" and "Until I delete them" survive reloads and restarts. Safari and other browsers can clear stored data sooner, for example after about a week without a visit, so don't treat this as the only copy of anything important. Your downloaded PDF is the copy that lasts.</p></details>
+  <p>Yes, with any choice. "For this visit only" survives a reload but is erased when you close the page. "For 30 days" and "Until I clear them" survive reloads and restarts. Safari and other browsers can clear stored data sooner, for example after about a week without a visit, so don't treat this as the only copy of anything important. Your downloaded PDF is the copy that lasts.</p></details>
  <details><summary>When does anything leave my phone?</summary>
   <p>Only when you tap something. A "Search for me" or Google search button sends your name, email or phone to that site, as any search would. "Open in Mail" hands a letter to your mail app. Saving your PDF or urn image is a normal download to your device. Placing your urn in the gallery stores its shape, ash level and month online, filed under a random number made on this device, never your name or any account. The fonts and the PDF maker are served from this site, with no trackers, cookies or analytics. No outside code runs on the page, so nothing else can read what you've stored.</p></details>
  <details><summary>Can my information be stolen?</summary>
-  <p>No app can promise that. Nothing is stored online for anyone to break into, but anyone who can unlock this device and open this page could see what you've entered, and so could anything that can already read your browser's data, such as a malicious browser extension. Keep details to what you need, choose a shorter storage time on a shared device, and reset when you're done.</p></details>
- <details><summary>How do I delete everything?</summary>
-  <p>Tap "Delete my data and reset", on the You page or at the bottom of any page, then tap again to confirm. It erases everything this page has stored on this device, takes your urn out of the gallery, and starts over.</p></details>
+  <p>No app can promise that. Nothing is stored online for anyone to break into, but anyone who can unlock this device and open this page could see what you've entered, and so could anything that can already read your browser's data, such as a malicious browser extension. Keep details to what you need, choose a shorter storage time on a shared device, and clear what this site saved when you're done.</p></details>
+ <details><summary>How do I clear what this site saved?</summary>
+  <p>This only clears the details Last Rites keeps in this browser, on this device: your name, your progress and your plan. It also takes your urn out of the gallery. It does not delete anything anywhere else online, and any removal requests you've sent still stand.</p>
+  <p><button class="reset" id="forget">Clear this browser's saved details</button></p></details>
  </div>
  <h3 style="margin-top:28px">Opting out safely</h3>
  <div class="faq">
@@ -360,7 +361,7 @@ details{margin-top:16px}summary{cursor:pointer;min-height:44px;display:flex;alig
 <div id="consent-sheet" class="sheet" role="dialog" aria-modal="true" aria-labelledby="cs-t" hidden><div class="sheet-in">
  <h3 id="cs-t">Your details stay in this browser</h3>
  <p>Nothing is sent to a server. How long should this browser keep them?</p>
- <div class="seg3"><button data-keep="session">This visit only</button><button data-keep="30d">30 days</button><button class="pri" data-keep="forever">Until I delete them</button></div>
+ <div class="seg3"><button data-keep="session">This visit only</button><button data-keep="30d">30 days</button><button class="pri" data-keep="forever">Until I clear them</button></div>
  <p class="note"><a href="#faq" id="cs-more">How this works</a></p>
 </div></div>
 <button id="totop" aria-label="Back to top" tabindex="-1"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 16V4M4.5 9.5 10 4l5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -475,7 +476,7 @@ try{const r=(KEEP==="session"?sessionStorage:localStorage).getItem(LK);if(r){con
  if(KEEP==="30d"&&o.saved&&Date.now()-o.saved>30*864e5){localStorage.removeItem(LK)}else S=Object.assign(S,o)}}catch(e){}
 function save(){if(!KEEP)return;S.saved=Date.now();try{store().setItem(LK,JSON.stringify(S))}catch(e){}}
 function setKeep(v){KEEP=v;try{localStorage.setItem(KK,v);if(v==="session"){localStorage.removeItem(LK)}else{sessionStorage.removeItem(LK)}}catch(e){}save();keepNote()}
-function keepNote(){const n=$("savenote"),s=$("keep-sel");if(s&&KEEP)s.value=KEEP;if(n)n.textContent=!KEEP?"Choose how long to keep your details.":KEEP==="session"?"Erased when you close this page.":KEEP==="30d"?"Erased 30 days after your last change.":"Kept until you erase it below."}
+function keepNote(){const n=$("savenote"),s=$("keep-sel");if(s&&KEEP)s.value=KEEP;if(n)n.textContent=!KEEP?"Choose how long to keep your details.":KEEP==="session"?"Erased when you close this page.":KEEP==="30d"?"Erased 30 days after your last change.":"Kept until you clear it (see FAQ)."}
 
 function list(v){return String(v||"").split(",").map(s=>s.trim()).filter(Boolean)}
 function names(){return [S.profile.name,...list(S.profile.alias)].filter(Boolean)}
@@ -644,13 +645,13 @@ $("qs").addEventListener("click",e=>{const b=e.target.closest("[data-q]");if(!b)
 $("qs").addEventListener("input",e=>{const id=e.target.dataset.qt;if(!id)return;S.plan[qk(id)]=e.target.value;save();renderPlanOnly()});
 $("wishes").addEventListener("change",e=>{const id=e.target.dataset.w;if(!id)return;S.plan.w=S.plan.w||{};S.plan.w[id]=Object.assign({},S.plan.w[id],{v:e.target.value});save();renderPlanOnly()});
 $("wishes").addEventListener("input",e=>{const id=e.target.dataset.wn;if(!id)return;S.plan.w=S.plan.w||{};S.plan.w[id]=Object.assign({},S.plan.w[id],{note:e.target.value});save();renderPlanOnly()});
-const RL="Delete my data and reset";
-function resetAll(b){if(b.dataset.arm!=="1"){b.dataset.arm="1";b.textContent="Tap again to erase everything";setTimeout(()=>{b.dataset.arm="";b.textContent=RL},4000);return}
+const RL="Clear this browser's saved details";
+function resetAll(b){if(b.dataset.arm!=="1"){b.dataset.arm="1";b.textContent="Tap again to clear";setTimeout(()=>{b.dataset.arm="";b.textContent=RL},4000);return}
  b.dataset.arm="";b.textContent=RL;
  try{localStorage.removeItem(LK);localStorage.removeItem(KK);sessionStorage.removeItem(LK)}catch(e){}
  galRemove().catch(()=>{}).finally(()=>{try{localStorage.removeItem(GK)}catch(e){}loadGallery()});
  KEEP=null;S={profile:{},consent:false,items:{},plan:{}};renderAll();keepNote();
- location.hash="you";scrollTo(0,0);$("consent-sheet").hidden=false;toast("Your data is erased")}
+ location.hash="you";scrollTo(0,0);$("consent-sheet").hidden=false;toast("Cleared from this browser")}
 $("forget").addEventListener("click",e=>resetAll(e.currentTarget));
 $("golist").addEventListener("change",e=>{const g=e.target.dataset.g;if(g==null)return;S.plan["g"+g]=e.target.checked;save();renderPlanOnly()});
 [["g-wish","wish"]].forEach(([id,k])=>$(id).addEventListener("input",e=>{S.plan[k]=e.target.value;save();renderPlanOnly()}));

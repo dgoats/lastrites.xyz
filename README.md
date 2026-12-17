@@ -41,7 +41,9 @@ with no name, under a random key made on your device. Taking your urn out, or re
 
 ## How it's built
 
-A single static page (`index.html`) with no build step, hosted on GitHub Pages.
+A single static page with no build step, hosted on GitHub Pages: `index.html` (page and styles) and
+`app.js` (all the code). The page's Content-Security-Policy only lets it load files from this site and
+talk to the Supabase gallery, so if you ever add an outside script, font or service, add its address there too.
 
 - `lib/jspdf.umd.min.js`: [jsPDF](https://github.com/parallax/jsPDF) (MIT), makes the PDF on your device.
 - `fonts/`: Instrument Serif and Inter Tight (SIL Open Font License), via Fontsource.

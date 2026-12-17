@@ -253,7 +253,6 @@ function renderAll(){renderUrn();renderLedger();renderBrokers();renderWeb();rend
 
 const views=["you","gone","web","accounts","brokers","letters","urn","about","faq"];
 function route(){let h=location.hash.slice(1);if(!views.includes(h))h=S.consent?"brokers":"you";
- if(h==="about")setTimeout(swarm,300);
  views.forEach(v=>$("v-"+v).hidden=v!==h);$("gallery").hidden=h!=="urn"||!galOn();if(!KEEP&&$("consent-sheet")&&h!=="faq")$("consent-sheet").hidden=false;
  document.querySelectorAll("#tabs a").forEach(a=>{if(a.getAttribute("href")==="#"+h)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")})}
 /* every tab and next-step link lands at the top of its section, just under the sticky menu */

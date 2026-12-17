@@ -62,8 +62,12 @@ small,.mute{color:var(--mute)}
 #swirl{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:60;opacity:0;transition:opacity 1.5s;filter:blur(.9px)}
 #swirl.on{opacity:1}
 .cell.fl{animation:flk 6s ease-in-out var(--d,0s) 1 both}
+/* a fine electric buzz round the tile edge while it flickers */
+.cell.fl::before{content:"";position:absolute;inset:-1px;pointer-events:none;border:1px solid var(--fc);box-shadow:0 0 4px var(--fc),inset 0 0 3px color-mix(in srgb,var(--fc) 60%,transparent);opacity:0;animation:buzz .09s steps(2,jump-none) var(--d,0s) 66 alternate,buzzfade 6s ease-in-out var(--d,0s) 1 both}
+@keyframes buzz{0%{transform:translate(0,0)}25%{transform:translate(.6px,-.4px)}50%{transform:translate(-.5px,.5px)}75%{transform:translate(.4px,.6px)}100%{transform:translate(-.6px,-.3px)}}
+@keyframes buzzfade{0%,8%{opacity:0}13%{opacity:.9}17%{opacity:.35}21%{opacity:.85}30%,40%{opacity:0}47%{opacity:.95}52%{opacity:.3}56%{opacity:.8}66%,76%{opacity:0}81%{opacity:.5}88%,100%{opacity:0}}
 @keyframes flk{0%{background:transparent;box-shadow:none}15%{background:color-mix(in srgb,var(--fc) 20%,transparent);border-color:var(--fc);color:var(--fc);text-shadow:0 0 6px var(--fc);box-shadow:0 0 10px color-mix(in srgb,var(--fc) 35%,transparent)}32%{background:transparent;box-shadow:none}50%{background:color-mix(in srgb,var(--fc) 20%,transparent);border-color:var(--fc);color:var(--fc);text-shadow:0 0 6px var(--fc);box-shadow:0 0 10px color-mix(in srgb,var(--fc) 35%,transparent)}68%{background:transparent;box-shadow:none}82%{background:color-mix(in srgb,var(--fc) 10%,transparent);color:var(--fc);border-color:color-mix(in srgb,var(--fc) 60%,transparent)}100%{background:transparent;box-shadow:none}}
-@media(prefers-reduced-motion:reduce){.cell.fl{animation:none}#swirl{display:none}}
+@media(prefers-reduced-motion:reduce){.cell.fl,.cell.fl::before{animation:none}#swirl{display:none}}
 .cell:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .cell i{display:block;font-style:normal;font-size:12px;margin-top:4px;color:color-mix(in srgb,var(--bg) 60%,var(--ink))}
 .cell[data-s=found]{background:var(--found);border-color:var(--found);color:#fff}

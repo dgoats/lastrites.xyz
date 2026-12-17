@@ -36,8 +36,8 @@ Nothing you enter leaves your device. Your details, progress and plan live only 
 local storage, for as long as you choose, and one button erases them. There are no accounts, cookies,
 analytics or third-party scripts; fonts and the PDF maker are served from this site.
 
-The one exception is the optional **urn gallery**, which stores an urn's shape, ash count and month,
-with no name, under a random key made on your device. Taking your urn out, or resetting, deletes it.
+The one exception is the optional **urn gallery**, which stores an urn's shape and the month it was placed,
+with no name and nothing about your progress, under a random key made on your device. Taking your urn out, or resetting, deletes it.
 
 ## How it's built
 

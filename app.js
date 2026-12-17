@@ -321,6 +321,12 @@ function urnSVG(P,n,t,o){o=o||{};const u="u"+(urnN++);const c=200,{mw,bw,by,fw,f
  const ink=o.forFile?"#121218":"var(--ink)",serif="Georgia,'Times New Roman',serif";
  const top=P.tp||150,bot=440;
  const bl=bw+aL,br=bw+aR,body=`M${c-mw},${top+aT} C${c-mw-(bl-mw)*.7},${top+(by-top)*.12} ${c-bl},${by-(by-top)*.5+aL} ${c-bl},${by+aL} C${c-bl},${by+(bot-by)*.62} ${c-fw-(bl-fw)*.4},${bot} ${c-fw},${bot} L${c+fw},${bot} C${c+fw+(br-fw)*.4},${bot} ${c+br},${by+(bot-by)*.62} ${c+br},${by+aR} C${c+br},${by-(by-top)*.5+aR} ${c+mw+(br-mw)*.7},${top+(by-top)*.12} ${c+mw},${top-aT} Z`;
+ /* where the body's outer edge is at height y (upper half), so handles can join it */
+ const edge=(side,y)=>{const m=side<0?bl:br,d=side<0?aL:aR,t0=side<0?aT:-aT;
+  const P0=[mw,top+t0],P1=[mw+(m-mw)*.7,top+(by-top)*.12],P2=[m,by-(by-top)*.5+d],P3=[m,by+d];let best=mw,bd=1e9;
+  for(let k=0;k<=60;k++){const t=k/60,q=1-t,x=q*q*q*P0[0]+3*q*q*t*P1[0]+3*q*t*t*P2[0]+t*t*t*P3[0],yy=q*q*q*P0[1]+3*q*q*t*P1[1]+3*q*t*t*P2[1]+t*t*t*P3[1];if(Math.abs(yy-y)<bd){bd=Math.abs(yy-y);best=x}}
+  return c+side*best};
+ let behind="";
  /* ash: the clay darkens from the foot up, as if the urn were filling */
  const f=t?n/t:0,lv=bot-f*(bot-top-20),r=mul(P.sd);
  let wave=`M${c-bw-10},${lv.toFixed(1)}`;for(let x=c-bw-10;x<=c+bw+10;x+=20)wave+=` L${x},${(lv+(r()-.5)*5).toFixed(1)}`;wave+=` L${c+bw+10},${bot+4} L${c-bw-10},${bot+4} Z`;
@@ -344,8 +350,8 @@ function urnSVG(P,n,t,o){o=o||{};const u="u"+(urnN++);const c=200,{mw,bw,by,fw,f
    st+=`<text x="${xx.toFixed(1)}" y="${yy.toFixed(1)}" font-size="${(12+re()*11).toFixed(1)}" text-anchor="middle" transform="rotate(${Math.round(re()*80-40)} ${xx.toFixed(1)} ${yy.toFixed(1)})" opacity="${(.3+re()*.2).toFixed(2)}">${E[Math.floor(re()*E.length)]}</text>`}
   extra+=`<g filter="url(#${u}s2)" style="mix-blend-mode:multiply">${st}</g>`;
   const EP=["RIP","Safe and Sound","Fade Away","Last Rights","Erased but not Forgotten","404 Soul Not Found","Logged Out Forever","Rest in Pixels","Cache Cleared","Unsubscribed","Gone Offline","Do Not Track","Away From Keyboard","No Longer Indexed","Delete for Everyone","Seen, Never Replied","Ghosted","Out of Office, Forever"],ep=EP[Math.floor(re()*EP.length)].toUpperCase();
-  const ey=P.band?by+(bot-by)*.32:by+4,efs=Math.min(13,(bw*1.55)/(ep.length*.72));
-  extra+=`<text x="${c}" y="${ey.toFixed(1)}" text-anchor="middle" font-family="${serif}" font-size="${efs.toFixed(1)}" letter-spacing="1.5" fill="${deep}" opacity=".7" filter="url(#${u}s3)">${esc(ep)}</text><text x="${c}" y="${(ey+.8).toFixed(1)}" text-anchor="middle" font-family="${serif}" font-size="${efs.toFixed(1)}" letter-spacing="1.5" fill="${lite}" opacity=".35">${esc(ep)}</text>`}
+  o.ep=ep;const ey=P.band?by+(bot-by)*.32:by+4,efs=Math.min(15,(bw*1.6)/(ep.length*.7));
+  extra+=`<text x="${c}" y="${ey.toFixed(1)}" text-anchor="middle" font-family="${serif}" font-size="${efs.toFixed(1)}" letter-spacing="1.3" fill="${deep}" opacity=".88" filter="url(#${u}s3)">${esc(ep)}</text><text x="${c}" y="${(ey+.9).toFixed(1)}" text-anchor="middle" font-family="${serif}" font-size="${efs.toFixed(1)}" letter-spacing="1.3" fill="${lite}" opacity=".45">${esc(ep)}</text>`}
  const foot=`<path d="M${c-fw+4},${bot-2} L${c+fw-4},${bot-2} L${c+fw+2},${fb} Q${c},${fb+5} ${c-fw-2},${fb} Z" fill="url(#${u}b)"/><path d="M${c-fw-2},${fb} Q${c},${fb+5} ${c+fw+2},${fb}" fill="none" stroke="${deep}" stroke-width="1" opacity=".5"/>`;
  let mouth="";
  if(P.ty===0){const lw=mw+12,lh=mw*P.lh*1.1;
@@ -365,21 +371,19 @@ function urnSVG(P,n,t,o){o=o||{};const u="u"+(urnN++);const c=200,{mw,bw,by,fw,f
   mouth=`<path d="M${c-mw+6},${top+4} L${c-mw+6},${top-12} L${c+mw-6},${top-12} L${c+mw-6},${top+4} Z" fill="url(#${u}b)"/>
   <path d="M${c-dw},${top-14} L${c-dw},${top-26} Q${c},${top-38} ${c+dw},${top-26} L${c+dw},${top-14} Q${c},${top-4} ${c-dw},${top-14} Z" fill="url(#${u}l)"/>
   <path d="M${c-dw},${top-26} Q${c},${top-38} ${c+dw},${top-26} Q${c},${top-16} ${c-dw},${top-26} Z" fill="${lite}" opacity=".55"/>`}
- else if(P.ty===5){const nw=mw*.78,nt=top-34,sx=mw+(bw-mw)*.62;
-  mouth=`<path d="M${c-sx+8},${top+44} C${c-sx-34},${top+44} ${c-sx-34},${top-14} ${c-sx+4},${top+6}" fill="none" stroke="${dark}" stroke-width="11" stroke-linecap="round"/>
-  <path d="M${c+sx-8},${top+44} C${c+sx+34},${top+44} ${c+sx+34},${top-14} ${c+sx-4},${top+6}" fill="none" stroke="${dark}" stroke-width="11" stroke-linecap="round"/>
-  <path d="M${c-mw},${top+2} C${c-nw},${top-6} ${c-nw},${nt+12} ${c-nw},${nt+6} L${c+nw},${nt+6} C${c+nw},${nt+12} ${c+nw},${top-6} ${c+mw},${top+2} Z" fill="url(#${u}b)"/>
+ else if(P.ty===5){const nw=mw*.78,nt=top-34,y0=top+(by-top)*.07,y1=top+(by-top)*.42;
+  for(const sd of [-1,1]){const x0=edge(sd,y0),x1=edge(sd,y1);behind+=`<path d="M${(x1-sd*8).toFixed(1)},${y1.toFixed(1)} C${(x1+sd*40).toFixed(1)},${(y1+4).toFixed(1)} ${(x0+sd*44).toFixed(1)},${(y0-34).toFixed(1)} ${(x0-sd*8).toFixed(1)},${y0.toFixed(1)}" fill="none" stroke="${dark}" stroke-width="11" stroke-linecap="round"/>`}
+  mouth=`<path d="M${c-mw-1},${top+8} L${c-mw},${top+2} C${c-nw},${top-6} ${c-nw},${nt+12} ${c-nw},${nt+6} L${c+nw},${nt+6} C${c+nw},${nt+12} ${c+nw},${top-6} ${c+mw},${top+2} L${c+mw+1},${top+8} Z" fill="url(#${u}b)"/>
   <path d="M${c-nw-16},${nt} Q${c},${nt-7} ${c+nw+16},${nt} L${c+nw+12},${nt+9} Q${c},${nt+13} ${c-nw-12},${nt+9} Z" fill="url(#${u}l)"/>
   <path d="M${c-nw*.55},${nt-2} C${c-nw*.5},${nt-20} ${c+nw*.5},${nt-20} ${c+nw*.55},${nt-2} Z" fill="url(#${u}l)"/><circle cx="${c}" cy="${nt-20}" r="6" fill="url(#${u}l)"/>`}
  else if(P.ty===6||P.ty===7){const rw=mw+(P.ty===7?12:8),rh=P.ty===7?10:8;
   mouth=`<ellipse cx="${c}" cy="${top-2}" rx="${rw}" ry="${rh+4}" fill="url(#${u}l)"/><ellipse cx="${c}" cy="${top-3}" rx="${rw-9}" ry="${rh-1}" fill="${deep}"/><ellipse cx="${c}" cy="${top-1}" rx="${rw-9}" ry="${rh-3}" fill="#000" opacity=".35"/>`;
   if(P.ty===6){const rf=mul(P.sd+7);let fr="";for(let i=0;i<18;i++){const x=c+bw*.55+rf()*70,y=bot+fh-2-rf()*16+((x-c-bw*.55-35)**2)/180,w=3+rf()*7;fr+=`<path d="M${x.toFixed(1)},${y.toFixed(1)} l${w.toFixed(1)},${(-1-rf()*3).toFixed(1)} l${(rf()*3).toFixed(1)},${(3+rf()*3).toFixed(1)} l${(-w).toFixed(1)},${(1+rf()*2).toFixed(1)} Z" fill="hsl(38 12% ${58+Math.round(rf()*14)}%)" opacity=".85"/>`}mouth+=`<g opacity="${n?1:.0}">${fr}</g>`}}
- else{const nw=mw*.62,nt=top-58;
-  const sx=mw+(bw-mw)*.55;mouth=`<path d="M${c-sx},${top+20} C${c-sx-26},${top-6} ${c-nw-34},${nt+4} ${c-nw+1},${nt+20}" fill="none" stroke="${dark}" stroke-width="7" stroke-linecap="round"/>
-  <path d="M${c+sx},${top+20} C${c+sx+26},${top-6} ${c+nw+34},${nt+4} ${c+nw-1},${nt+20}" fill="none" stroke="${dark}" stroke-width="7" stroke-linecap="round"/>
-  <path d="M${c-mw},${top+2} C${c-nw},${top-14} ${c-nw},${nt+20} ${c-nw},${nt+8} L${c+nw},${nt+8} C${c+nw},${nt+20} ${c+nw},${top-14} ${c+mw},${top+2} Z" fill="url(#${u}b)"/>
+ else{const nw=mw*.62,nt=top-58,y1=top+(by-top)*.16,yn=nt+24;
+  for(const sd of [-1,1]){const x1=edge(sd,y1);behind+=`<path d="M${(x1-sd*7).toFixed(1)},${y1.toFixed(1)} C${(x1+sd*30).toFixed(1)},${(y1-18).toFixed(1)} ${(c+sd*(nw+36)).toFixed(1)},${(yn-14).toFixed(1)} ${(c+sd*(nw-5)).toFixed(1)},${yn.toFixed(1)}" fill="none" stroke="${dark}" stroke-width="7" stroke-linecap="round"/>`}
+  mouth=`<path d="M${c-mw-1},${top+8} L${c-mw},${top+2} C${c-nw},${top-14} ${c-nw},${nt+20} ${c-nw},${nt+8} L${c+nw},${nt+8} C${c+nw},${nt+20} ${c+nw},${top-14} ${c+mw},${top+2} L${c+mw+1},${top+8} Z" fill="url(#${u}b)"/>
   <path d="M${c-nw-12},${nt} Q${c},${nt-6} ${c+nw+12},${nt} L${c+nw+8},${nt+10} Q${c},${nt+14} ${c-nw-8},${nt+10} Z" fill="url(#${u}l)"/>`}
- const rc=mul(P.sd+13),cand=[[c-mw-2,top+aT-2],[c+mw+2,top-aT-2],[c-fw-1,bot+fh],[c+fw+1,bot+fh]];let chips="";
+ const rc=mul(P.sd+13),cand=(P.ty===2||P.ty===5?[]:[[c-mw-2,top+aT-2],[c+mw+2,top-aT-2]]).concat([[c-fw-1,bot+fh],[c+fw+1,bot+fh]]);let chips="";
  for(let i=0;i<2+Math.floor(rc()*2);i++){const q=cand[Math.floor(rc()*cand.length)],z=2.5+rc()*4;chips+=`<path d="M${(q[0]-z).toFixed(1)},${q[1].toFixed(1)} L${(q[0]+rc()*z).toFixed(1)},${(q[1]-z*(.4+rc())).toFixed(1)} L${(q[0]+z).toFixed(1)},${(q[1]+rc()*z*.6).toFixed(1)} L${q[0].toFixed(1)},${(q[1]+z*(.5+rc())).toFixed(1)} Z" fill="#000"/>`}
  const shape=`<defs>
  <clipPath id="${u}c"><path d="${body}"/></clipPath>
@@ -398,13 +402,13 @@ function urnSVG(P,n,t,o){o=o||{};const u="u"+(urnN++);const c=200,{mw,bw,by,fw,f
   <feTurbulence type="fractalNoise" baseFrequency=".02 .05" numOctaves="4" seed="${(P.sd>>7)%967}"/><feColorMatrix values="0 0 0 0 .16  0 0 0 0 .12  0 0 0 0 .08  0 0 0 1.2 -.56"/><feComposite in2="d" operator="in" result="st"/>
   <feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="1" seed="${(P.sd>>9)%953}"/><feColorMatrix values="0 0 0 0 .1  0 0 0 0 .08  0 0 0 0 .06  0 0 0 4 -2.7"/><feComposite in2="d" operator="in" result="pt"/>
   <feMerge><feMergeNode in="d"/><feMergeNode in="st"/><feMergeNode in="bl"/><feMergeNode in="pt"/></feMerge></filter>
- <filter id="${u}s3" x="-5%" y="-50%" width="110%" height="200%"><feTurbulence type="fractalNoise" baseFrequency=".4" numOctaves="1" seed="${P.sd%911}"/><feDisplacementMap in="SourceGraphic" scale="1.2"/><feGaussianBlur stdDeviation=".3"/></filter>
+ <filter id="${u}s3" x="-5%" y="-50%" width="110%" height="200%"><feTurbulence type="fractalNoise" baseFrequency=".4" numOctaves="1" seed="${P.sd%911}"/><feDisplacementMap in="SourceGraphic" scale=".7"/><feGaussianBlur stdDeviation=".15"/></filter>
  <filter id="${u}s2" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values=".15"/><feGaussianBlur stdDeviation=".5"/></filter>
  <filter id="${u}g" x="-50%" y="-300%" width="200%" height="700%"><feGaussianBlur stdDeviation="6"/></filter>
  <filter id="${u}p" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="2" seed="${P.sd%991}" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="14"/><feGaussianBlur stdDeviation="2.5"/></filter>
  </defs>
  <ellipse cx="${c+14}" cy="${fb+4}" rx="${bw*.95}" ry="9" fill="#000" opacity=".28" filter="url(#${u}g)"/>
- <g mask="url(#${u}k)"><g filter="url(#${u}w)">${foot}
+ <g mask="url(#${u}k)"><g filter="url(#${u}w)">${behind}${foot}
  <path d="${body}" fill="url(#${u}b)"/>
  <g clip-path="url(#${u}c)">${ashL}${band}${rings}${extra}<path d="${body}" fill="url(#${u}s)"/>
  <rect x="${c-bw}" y="${top-10}" width="${2*bw}" height="${bot-top+20}" fill="#000" filter="url(#${u}m)" opacity=".5"/>
@@ -431,15 +435,16 @@ function urnPNG(w,hgt){return new Promise((res,rej)=>{const svg=`<svg xmlns="htt
  img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg)})}
 $("dl-urn").addEventListener("click",async()=>{try{const cv=await urnPNG(1200,1920);cv.toBlob(async b=>{try{await dl.save({filename:"last-rites-urn.png",data:b});toast("Urn saved")}catch(e){if(e&&e.code!=="declined")toast("Couldn't save the image")}},"image/png")}catch(e){toast("Couldn't draw the image")}});
 
-/* the gallery: shape and ash level only */
+/* the gallery: shape and month only. No ash, no counts: nobody's progress is shown or shared */
+const MON=at=>{const m=/^(\d{4})-(\d{2})$/.exec(at||"");return m?new Date(+m[1],+m[2]-1,1).toLocaleDateString(undefined,{month:"long",year:"numeric"}):""};
 function galDraw(rows){let myId=null;try{myId=(JSON.parse(localStorage.getItem(GK)||"null")||{}).id}catch(e){}const mine=!!myId&&rows.some(d=>d.id===myId);
  $("gal-put").hidden=false;$("gal-del").hidden=!mine;$("gal-put").textContent=mine?"Update my urn in the gallery":"Place my urn in the gallery";
- $("gal").innerHTML=rows.length?rows.map(d=>{const t=Math.floor(num(d.t,1,500,62)),n=Math.floor(num(d.n,0,t,0));
-  return `<figure><svg viewBox="20 40 360 460" role="img" aria-label="An urn, ${n} of ${t} traces erased">${urnSVG(cleanParams(d.p),n,t,{bare:true})}</svg><figcaption>${n} of ${t} traces erased${d.id===myId?" · yours":""}</figcaption></figure>`}).join(""):`<p class="mute">The gallery is empty so far. Yours could be the first urn.</p>`}
+ $("gal").innerHTML=rows.length?rows.map(d=>{const when=MON(d.at),o={bare:true},svg=urnSVG(cleanParams(d.p),0,1,o);
+  return `<figure><svg viewBox="20 40 360 460" role="img" aria-label="An urn inscribed ${esc(o.ep||"")}${when?", placed "+esc(when):""}">${svg}</svg><figcaption><span class="ep">${esc(o.ep||"")}</span>${esc(when)}${d.id===myId?(when?" · ":"")+"yours":""}</figcaption></figure>`}).join(""):`<p class="mute">The gallery is empty so far. Yours could be the first urn.</p>`}
 async function loadGallery(){if(!galOn())return;
- try{galDraw(await sb("gallery?select=id,p,n,t,at&order=at.desc,created.desc&limit=300"))}catch(e){}}
-$("gal-put").addEventListener("click",async()=>{if(!galOn())return;const n=ALL.filter(x=>(S.items[x.id]||{}).s==="gone").length;const d=new Date();const o=galKey();
- try{const id=await rpc("place_urn",{secret:o.k,p:urnParams(S.profile.name,urnSeed()),n,t:ALL.length,at:d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")});
+ try{galDraw(await sb("gallery?select=id,p,at&order=at.desc,created.desc&limit=300"))}catch(e){}}
+$("gal-put").addEventListener("click",async()=>{if(!galOn())return;const d=new Date();const o=galKey();
+ try{const id=await rpc("place_urn",{secret:o.k,p:urnParams(S.profile.name,urnSeed()),at:d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")});
   o.id=id;galSet(o);toast("Your urn is in the gallery");loadGallery()}catch(e){toast("Couldn't place the urn")}});
 $("gal-del").addEventListener("click",async()=>{try{await galRemove();toast("Your urn is out of the gallery");loadGallery()}catch(e){toast("Couldn't remove it")}});
 

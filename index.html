@@ -132,7 +132,8 @@ footer{border-top:1px solid var(--line)}
 #urn-svg{width:100%;max-width:440px;height:auto;display:block;margin:0 auto}
 .urnstat{font-family:"Instrument Serif",serif;font-size:clamp(44px,8vw,72px);line-height:1}
 .ashes{columns:2 160px;padding-left:18px;font-size:15px}
-.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:12px;margin-top:16px}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:16px 12px;margin-top:16px}
+.gal .ep{display:block;font-family:"Instrument Serif",Georgia,serif;font-size:15px;letter-spacing:.08em;color:var(--ink);margin:4px 0 2px;line-height:1.15}
 .gal figure{margin:0;text-align:center;font-size:13px;color:var(--mute)}
 .gal svg{width:100%;height:auto;display:block}
 .wish{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) minmax(0,1.3fr);gap:8px;align-items:center;border-top:1px solid var(--line);padding:8px 0}
@@ -318,7 +319,7 @@ details{margin-top:16px}summary{cursor:pointer;min-height:44px;display:flex;alig
  <details><summary>Does my progress survive a reload?</summary>
   <p>Yes, with any choice. "For this visit only" survives a reload but is erased when you close the page. "For 30 days" and "Until I clear them" survive reloads and restarts. Safari and other browsers can clear stored data sooner, for example after about a week without a visit, so don't treat this as the only copy of anything important. Your downloaded PDF is the copy that lasts.</p></details>
  <details><summary>When does anything leave my phone?</summary>
-  <p>Only when you tap something. A "Search for me" or Google search button sends your name, email or phone to that site, as any search would. "Open in Mail" hands a letter to your mail app. Saving your PDF or urn image is a normal download to your device. Placing your urn in the gallery stores its shape, ash level and month online, filed under a random number made on this device, never your name or any account. The fonts and the PDF maker are served from this site, with no trackers, cookies or analytics. No outside code runs on the page, so nothing else can read what you've stored.</p></details>
+  <p>Only when you tap something. A "Search for me" or Google search button sends your name, email or phone to that site, as any search would. "Open in Mail" hands a letter to your mail app. Saving your PDF or urn image is a normal download to your device. Placing your urn in the gallery stores only its shape and the month you placed it, under a random number made on this device. It never stores your name, any account, or how much you've erased. The fonts and the PDF maker are served from this site, with no trackers, cookies or analytics. No outside code runs on the page, so nothing else can read what you've stored.</p></details>
  <details><summary>Can my information be stolen?</summary>
   <p>No app can promise that. Nothing is stored online for anyone to break into, but anyone who can unlock this device and open this page could see what you've entered, and so could anything that can already read your browser's data, such as a malicious browser extension. Keep details to what you need, choose a shorter storage time on a shared device, and clear what this site saved when you're done.</p></details>
  <details><summary>How do I clear what this site saved?</summary>
@@ -367,7 +368,7 @@ details{margin-top:16px}summary{cursor:pointer;min-height:44px;display:flex;alig
 </div></section>
 <section id="gallery" class="band" style="background:var(--soft)" hidden><div class="wrap">
  <h2>The urn gallery</h2>
- <p>Urns placed by everyone who has drawn down their data body. The gallery keeps only each urn's shape, colour and ash level: no names, no details.</p>
+ <p>Urns placed by everyone who has drawn down their data body. The gallery keeps only each urn's shape and colour and the month it was placed: no names, no details, and nothing about anyone's progress. Every urn here stands sealed.</p>
  <div class="gal" id="gal"><p class="mute">The gallery is empty so far.</p></div>
 </div></section>
 </main>

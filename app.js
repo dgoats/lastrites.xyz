@@ -146,7 +146,7 @@ function renderLedger(){
  const L=$("ledger");
  L.innerHTML=ALL.map(x=>{const it=S.items[x.id]||{};return `<button class="cell" data-id="${x.id}" data-s="${it.s||""}" title="${esc(x.n)}: ${ST[it.s||""]}">${esc(x.a)}<i>${esc(ST[it.s||""])}</i></button>`}).join("");
  const g=ALL.filter(x=>(S.items[x.id]||{}).s==="gone").length;
- $("tally").innerHTML=`${g} of ${ALL.length} <b>traces erased</b>`;
+ $("tally").innerHTML=`${g} of ${ALL.length} <b>traces <s>removed</s></b>`;
  if(!window.__lit){window.__lit=1;setTimeout(wake,200)}
 }
 function statusBtns(x){const it=S.items[x.id]||{};const opts=x.kind==="acct"?[["clear","No account"],["sent","Deletion requested"],["gone","Deleted"]]:x.kind==="web"||x.kind==="breach"?[["clear","Nothing found"],["found","Found something"],["sent","In progress"],["gone","Done"]]:[["clear","Not listed"],["found","Found"],["sent","Requested"],["gone","Removed"]];

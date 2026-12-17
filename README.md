@@ -2,9 +2,10 @@
 
 **Dylan Gauthier, 2026** · [lastrites.xyz](https://lastrites.xyz)
 
-> We are roughly 8 billion souls, each with a data body that is kept alive in data centers and server farms.
-> Last Rites is an artist project by Dylan Gauthier and a register of where your data body resides and a plan
-> to set it free when you pass.
+> We are roughly 8 billion souls, most of whom live beside a digital shadow, a data body that is kept alive in
+> data centers, on server farms, and can be bought and sold by brokers and harvesters. *Last Rites* is a tool to
+> explore where your data body is housed, a space to reflect on what we want to preserve, and a prompt to set your
+> data free when you pass.
 
 *Last Rites* is a self-guided web work for drawing down your data body: everything about you held online,
 from data broker files and people-search listings to breached accounts and the trails you left yourself.

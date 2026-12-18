@@ -56,26 +56,10 @@ small,.mute{color:var(--mute)}
 .top{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:end;justify-content:space-between}
 .tally{font-family:"Instrument Serif",serif;font-size:clamp(28px,5vw,40px)}
 .tally b{font-weight:400;color:color-mix(in srgb,var(--acc) 55%,var(--bg))}
-.ledger{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:4px;margin-top:20px}
-.cell{all:unset;cursor:pointer;position:relative;padding:8px 8px 10px;min-height:56px;font-size:13px;line-height:1.2;border:1px solid color-mix(in srgb,var(--bg) 22%,var(--ink));color:var(--bg);overflow:hidden}
  .lwrap{position:relative}
 #swirl{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:60;opacity:0;transition:opacity 1.5s;filter:blur(.9px)}
 #swirl.on{opacity:1}
-.cell.fl{animation:flk 6s ease-in-out var(--d,0s) 1 both}
-/* a fine electric buzz round the tile edge while it flickers */
-.cell.fl::before{content:"";position:absolute;inset:-1px;pointer-events:none;border:1px solid var(--fc);box-shadow:0 0 4px var(--fc),inset 0 0 3px color-mix(in srgb,var(--fc) 60%,transparent);opacity:0;animation:buzz .09s steps(2,jump-none) var(--d,0s) 66 alternate,buzzfade 6s ease-in-out var(--d,0s) 1 both}
-@keyframes buzz{0%{transform:translate(0,0)}25%{transform:translate(.6px,-.4px)}50%{transform:translate(-.5px,.5px)}75%{transform:translate(.4px,.6px)}100%{transform:translate(-.6px,-.3px)}}
-@keyframes buzzfade{0%,8%{opacity:0}13%{opacity:.9}17%{opacity:.35}21%{opacity:.85}30%,40%{opacity:0}47%{opacity:.95}52%{opacity:.3}56%{opacity:.8}66%,76%{opacity:0}81%{opacity:.5}88%,100%{opacity:0}}
-@keyframes flk{0%{background:transparent;box-shadow:none}15%{background:color-mix(in srgb,var(--fc) 20%,transparent);border-color:var(--fc);color:var(--fc);text-shadow:0 0 6px var(--fc);box-shadow:0 0 10px color-mix(in srgb,var(--fc) 35%,transparent)}32%{background:transparent;box-shadow:none}50%{background:color-mix(in srgb,var(--fc) 20%,transparent);border-color:var(--fc);color:var(--fc);text-shadow:0 0 6px var(--fc);box-shadow:0 0 10px color-mix(in srgb,var(--fc) 35%,transparent)}68%{background:transparent;box-shadow:none}82%{background:color-mix(in srgb,var(--fc) 10%,transparent);color:var(--fc);border-color:color-mix(in srgb,var(--fc) 60%,transparent)}100%{background:transparent;box-shadow:none}}
-@media(prefers-reduced-motion:reduce){.cell.fl,.cell.fl::before{animation:none}#swirl{display:none}}
-.cell:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-.cell i{display:block;font-style:normal;font-size:12px;margin-top:4px;color:color-mix(in srgb,var(--bg) 60%,var(--ink))}
-.cell[data-s=found]{background:var(--found);border-color:var(--found);color:#fff}
-.cell[data-s=found] i,.cell[data-s=sent] i,.cell[data-s=gone] i{color:#fff}
-.cell[data-s=sent]{background:var(--sent);border-color:var(--sent);color:#fff}
-.cell[data-s=gone]{background:var(--acc);border-color:var(--acc);color:#fff}
-.cell[data-s=gone]::after{content:"";position:absolute;left:-4px;right:-4px;top:50%;border-top:2px solid #fff;transform:rotate(-12deg)}
-.cell[data-s=clear]{opacity:.5}
+@media(prefers-reduced-motion:reduce){.cell.fl,.cell.fl .hx .bd,.cell.fl .hx .gl{animation:none}#swirl{display:none}}
 .key{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:12px;font-size:13px}
 .key span.nc::before{outline:1px solid currentColor;outline-offset:-1px}
 .key span::before{content:"";display:inline-block;width:10px;height:10px;margin-right:6px;vertical-align:-1px;background:var(--c)}
@@ -152,7 +136,30 @@ footer{border-top:1px solid var(--line)}
 .epi{margin:16px 0 24px;padding-left:16px;border-left:3px solid var(--acc)}.epi p{font-family:"Instrument Serif",Georgia,serif;font-size:clamp(24px,4vw,30px);line-height:1.2;margin:0 0 6px}.epi footer{font-size:14px;color:var(--mute)}
 .faq details{border-top:1px solid var(--line);margin:0;padding:4px 0}.faq summary{font-weight:600;font-size:17px;gap:12px;list-style:none}.faq summary::-webkit-details-marker{display:none}.faq summary::after{content:"+";margin-left:auto;font-size:22px;font-weight:400;color:var(--acc)}.faq details[open] summary::after{content:"\2212"}.faq details p,.faq details ul{margin:0 0 12px}
 details{margin-top:16px}summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
-@media(max-width:700px){.ledger{grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:3px}.cell{min-height:42px;padding:6px;font-size:12px}.cell i{display:none}}
+/* the register as a honeycomb: app.js places each hexagon */
+.ledger{position:relative;margin-top:20px}
+.cell{all:unset;box-sizing:border-box;cursor:pointer;position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:13px;line-height:1.15;color:var(--bg);padding:0;--hs:color-mix(in srgb,var(--bg) 22%,var(--ink));--hf:transparent}
+.cell .hx{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:-1}
+.cell .hx polygon{fill:var(--hf);stroke:var(--hs);stroke-width:1.2;vector-effect:non-scaling-stroke}
+.cell .hx .gl{fill:none;stroke:var(--fc,transparent);stroke-width:1.6;opacity:0}
+.cell{isolation:isolate}
+.cell i{display:block;font-style:normal;font-size:11px;margin-top:3px;color:color-mix(in srgb,var(--bg) 60%,var(--ink))}
+.cell[data-s=found]{--hf:var(--found);--hs:var(--found);color:#fff}
+.cell[data-s=sent]{--hf:var(--sent);--hs:var(--sent);color:#fff}
+.cell[data-s=gone]{--hf:var(--acc);--hs:var(--acc);color:#fff}
+.cell[data-s=found] i,.cell[data-s=sent] i,.cell[data-s=gone] i{color:#fff}
+.cell[data-s=gone]::after{content:"";position:absolute;left:14%;right:14%;top:50%;border-top:2px solid #fff;transform:rotate(-12deg)}
+.cell[data-s=clear]{opacity:.5}
+.cell:focus-visible{outline:none}.cell:focus-visible .hx polygon{stroke:var(--acc);stroke-width:2.5}
+/* the opening flicker, with a fine electric buzz along each edge */
+.cell.fl{animation:flkT 6s ease-in-out var(--d,0s) 1 both}
+.cell.fl .hx .bd{animation:flkP 6s ease-in-out var(--d,0s) 1 both}
+.cell.fl .hx .gl{filter:drop-shadow(0 0 3px var(--fc));animation:buzz .09s steps(2,jump-none) var(--d,0s) 66 alternate,buzzfade 6s ease-in-out var(--d,0s) 1 both}
+@keyframes flkT{0%,32%,68%,100%{color:var(--bg);text-shadow:none}15%,50%{color:var(--fc);text-shadow:0 0 6px var(--fc)}82%{color:var(--fc)}}
+@keyframes flkP{0%,32%,68%,100%{fill:transparent}15%,50%{fill:color-mix(in srgb,var(--fc) 20%,transparent)}82%{fill:color-mix(in srgb,var(--fc) 10%,transparent)}}
+@keyframes buzz{0%{transform:translate(0,0)}25%{transform:translate(.6px,-.4px)}50%{transform:translate(-.5px,.5px)}75%{transform:translate(.4px,.6px)}100%{transform:translate(-.6px,-.3px)}}
+@keyframes buzzfade{0%,8%{opacity:0}13%{opacity:.9}17%{opacity:.35}21%{opacity:.85}30%,40%{opacity:0}47%{opacity:.95}52%{opacity:.3}56%{opacity:.8}66%,76%{opacity:0}81%{opacity:.5}88%,100%{opacity:0}}
+@media(max-width:700px){.cell{font-size:11px}.cell i{display:none}}
 @media (prefers-reduced-motion:reduce){.toast,#totop{transition:none}}
 </style>
 </head>

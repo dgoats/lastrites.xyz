@@ -144,10 +144,19 @@ function swarm(){if(swarmOn||matchMedia("(prefers-reduced-motion: reduce)").matc
    x.globalAlpha=p.o*fin*fout;x.fillStyle=p.c;x.font=(p.g.length>3?p.s*.8:p.s).toFixed(0)+"px ui-monospace,Menlo,monospace";x.fillText(p.g,p.x,p.y)}
   if(now-t0<T)requestAnimationFrame(f);else{x.clearRect(0,0,W,H);cv.classList.remove("on");swarmOn=false}}
  requestAnimationFrame(f)}
+/* pointy-topped hexagons, interlocking: odd rows shift half a cell */
+const HX=`<svg class="hx" viewBox="0 0 100 115.47" preserveAspectRatio="none" aria-hidden="true"><polygon class="bd" points="50,1 99,29.4 99,86.1 50,114.5 1,86.1 1,29.4"/><polygon class="gl" points="50,1 99,29.4 99,86.1 50,114.5 1,86.1 1,29.4"/></svg>`;
+function layHex(){const L=$("ledger");if(!L)return;const cs=[...L.children];const W=L.clientWidth;if(!W||!cs.length)return;
+ const g=W<700?3:4,target=W<700?58:92;let cols=Math.max(3,Math.floor((W-target/2)/(target+g)));const w=(W-g*(cols-1)-(target+g)/2)/cols;
+ const step=w+g,h=w*1.1547,vy=h*.75+g*.87;
+ cs.forEach((c,i)=>{const r=Math.floor(i/cols),k=i%cols;c.style.width=w+"px";c.style.height=h+"px";c.style.left=(k*step+(r%2?step/2:0))+"px";c.style.top=(r*vy)+"px"});
+ const rows=Math.ceil(cs.length/cols);L.style.height=((rows-1)*vy+h)+"px"}
+addEventListener("resize",()=>{clearTimeout(layHex.t);layHex.t=setTimeout(layHex,80)});
 function renderLedger(){
  const L=$("ledger");
- L.innerHTML=ALL.map(x=>{const it=S.items[x.id]||{};return `<button class="cell" data-id="${x.id}" data-s="${it.s||""}" title="${esc(x.n)}: ${ST[it.s||""]}">${esc(x.a)}<i>${esc(ST[it.s||""])}</i></button>`}).join("");
+ L.innerHTML=ALL.map(x=>{const it=S.items[x.id]||{};return `<button class="cell" data-id="${x.id}" data-s="${it.s||""}" title="${esc(x.n)}: ${ST[it.s||""]}">${HX}<span>${esc(x.a)}</span><i>${esc(ST[it.s||""])}</i></button>`}).join("");
  const g=ALL.filter(x=>(S.items[x.id]||{}).s==="gone").length;
+ layHex();
  $("tally").innerHTML=`${g} of ${ALL.length} <b>traces <s>removed</s></b>`;
  if(!window.__lit){window.__lit=1;setTimeout(wake,200)}
 }

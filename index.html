@@ -99,6 +99,7 @@ button,.btn{font:inherit;font-weight:500;min-height:44px;padding:9px 16px;border
 .status button[aria-pressed=true][data-v=sent]{background:var(--sent);border-color:var(--sent);color:#1b1a12}
 .status button[aria-pressed=true][data-v=gone]{background:var(--acc);border-color:var(--acc);color:#fff}
 .status button[aria-pressed=true][data-v=clear]{background:var(--clear);border-color:var(--clear);color:#fff}
+.status button[aria-pressed=true][data-na]{background:color-mix(in srgb,var(--acc) 55%,var(--bg));border-color:color-mix(in srgb,var(--acc) 55%,var(--bg));color:#1b1a12}
 .when{font-size:13px;color:var(--mute)}
 .due{color:var(--sent);font-weight:600}
 pre{white-space:pre-wrap;background:var(--soft);padding:16px;font:14px/1.5 ui-monospace,Menlo,monospace;max-width:80ch;overflow-x:auto}
@@ -149,7 +150,8 @@ details{margin-top:16px}summary{cursor:pointer;min-height:44px;display:flex;alig
 .cell[data-s=gone]{--hf:color-mix(in srgb,var(--acc) 55%,var(--bg));--hs:var(--hf);color:#1b1a12}.cell[data-s=gone] i{color:#1b1a12!important}
 .cell[data-s=found] i,.cell[data-s=sent] i,.cell[data-s=gone] i{color:#fff}
 .cell[data-s=gone]::after{content:"";position:absolute;left:14%;right:14%;top:50%;border-top:2px solid #1b1a12;transform:rotate(-12deg)}
-.cell[data-s=clear]{opacity:.5}
+.cell[data-s=noacct]{--hf:color-mix(in srgb,var(--acc) 55%,var(--bg));--hs:var(--hf);color:#1b1a12}.cell[data-s=noacct] i{color:#1b1a12!important}
+.cell[data-s=clear]{--hf:#3a3a44;--hs:#3a3a44;color:#fff}.cell[data-s=clear] i{color:#fff!important}
 .cell:focus-visible{outline:none}.cell:focus-visible .hx polygon{stroke:var(--acc);stroke-width:2.5}
 /* the opening flicker, with a fine electric buzz along each edge */
 .cell.fl{animation:flkT 6s ease-in-out var(--d,0s) 1 both}

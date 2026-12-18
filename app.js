@@ -154,15 +154,15 @@ function layHex(){const L=$("ledger");if(!L)return;const cs=[...L.children];cons
 addEventListener("resize",()=>{clearTimeout(layHex.t);layHex.t=setTimeout(layHex,80)});
 function renderLedger(){
  const L=$("ledger");
- L.innerHTML=ALL.map(x=>{const it=S.items[x.id]||{};return `<button class="cell" data-id="${x.id}" data-s="${it.s||""}" title="${esc(x.n)}: ${ST[it.s||""]}">${HX}<span>${esc(x.a)}</span><i>${esc(ST[it.s||""])}</i></button>`}).join("");
+ L.innerHTML=ALL.map(x=>{const it=S.items[x.id]||{};const na=x.kind==="acct"&&it.s==="clear";const lb=na?"No account":ST[it.s||""];return `<button class="cell" data-id="${x.id}" data-s="${na?"noacct":it.s||""}" title="${esc(x.n)}: ${esc(lb)}">${HX}<span>${esc(x.a)}</span><i>${esc(lb)}</i></button>`}).join("");
  const g=ALL.filter(x=>(S.items[x.id]||{}).s==="gone").length;
  layHex();
  $("tally").innerHTML=`${g} of ${ALL.length} <b>traces <s>removed</s></b>`;
  if(!window.__lit){window.__lit=1;setTimeout(wake,200)}
 }
 function statusBtns(x){const it=S.items[x.id]||{};const opts=x.kind==="acct"?[["clear","No account"],["sent","Deletion requested"],["gone","Deleted"]]:x.kind==="web"||x.kind==="breach"?[["clear","Nothing found"],["found","Found something"],["sent","In progress"],["gone","Done"]]:[["clear","Not listed"],["found","Found"],["sent","Requested"],["gone","Removed"]];
- return `<div class="status" role="group" aria-label="Your status for ${esc(x.n)}"><span class="rl">Status:</span><div class="seg">${opts.map(([v,l])=>`<button data-set="${x.id}" data-v="${v}" aria-pressed="${it.s===v}">${l}</button>`).join("")}</div></div>
- <div class="when">${it.s?`${esc(ST[it.s])} on ${esc(fmt(it.d))}`:""}${due(it)?` <span class="due">· ${days(it.d)} days ago, check again</span>`:""}</div>`}
+ return `<div class="status" role="group" aria-label="Your status for ${esc(x.n)}"><span class="rl">Status:</span><div class="seg">${opts.map(([v,l])=>`<button data-set="${x.id}" data-v="${v}"${x.kind==="acct"&&v==="clear"?" data-na":""} aria-pressed="${it.s===v}">${l}</button>`).join("")}</div></div>
+ <div class="when">${it.s?`${esc(x.kind==="acct"&&it.s==="clear"?"No account":ST[it.s])} on ${esc(fmt(it.d))}`:""}${due(it)?` <span class="due">· ${days(it.d)} days ago, check again</span>`:""}</div>`}
 function gate(){return S.consent?"":`<p class="note">Confirm on the <a href="#you">You</a> page that this is your own information to unlock the searches.</p>`}
 let F="all";
 function renderBrokers(){

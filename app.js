@@ -437,7 +437,7 @@ function renderUrn(){
  const n=ALL.filter(x=>(S.items[x.id]||{}).s==="gone").length;
  $("urn-svg").innerHTML=myUrn(false);
  $("urn-stat").textContent=n+" of "+ALL.length;
- $("urn-title").textContent=n===ALL.length?"Laid to rest":n?"The urn is filling":"The urn is empty";
+ $("urn-title").textContent=n===ALL.length?"Laid to rest":n?"Your urn is filling":"Your urn is empty";
  $("urn-msg").textContent=(S.profile.name?"":"Add your name on the You page to shape your own urn. ")+(n===ALL.length?"Every trace on the register is erased. Your data body is ash.":n?(ALL.length-n)+" traces still hold a piece of your data body.":"Nothing has been erased yet. Remove yourself from a source and its ashes land here.");
 
 }

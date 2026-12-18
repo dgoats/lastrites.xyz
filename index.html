@@ -33,7 +33,7 @@
 :root{color-scheme:dark;
 --bg:light-dark(#ffffff,#0d0e16);--ink:light-dark(#121218,#ecebf2);--mute:light-dark(#5c5c6a,#a3a3b4);
 --line:light-dark(#dcdce4,#2a2b3a);--soft:light-dark(#f2f2f6,#171826);--acc:light-dark(#2a3bff,#7d89ff);--acc-ink:#fff;
---found:light-dark(#d6241f,#ff6a5c);--sent:light-dark(#b26b00,#f0b44a);--gone:var(--acc);--clear:light-dark(#9a9aa8,#5f6075)}
+--found:light-dark(#d6241f,#ff6a5c);--sent:light-dark(#b8a03e,#cdb85c);--gone:var(--acc);--clear:light-dark(#9a9aa8,#5f6075)}
 /* always dark, whatever the phone or host asks for */
 :root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
 .hero{color-scheme:light}
@@ -145,7 +145,7 @@ details{margin-top:16px}summary{cursor:pointer;min-height:44px;display:flex;alig
 .cell{isolation:isolate}
 .cell i{display:block;font-style:normal;font-size:11px;margin-top:3px;color:color-mix(in srgb,var(--bg) 60%,var(--ink))}
 .cell[data-s=found]{--hf:var(--found);--hs:var(--found);color:#fff}
-.cell[data-s=sent]{--hf:var(--sent);--hs:var(--sent);color:#fff}
+.cell[data-s=sent]{--hf:var(--sent);--hs:var(--sent);color:#1b1a12}.cell[data-s=sent] i{color:#1b1a12!important}
 .cell[data-s=gone]{--hf:var(--acc);--hs:var(--acc);color:#fff}
 .cell[data-s=found] i,.cell[data-s=sent] i,.cell[data-s=gone] i{color:#fff}
 .cell[data-s=gone]::after{content:"";position:absolute;left:14%;right:14%;top:50%;border-top:2px solid #fff;transform:rotate(-12deg)}

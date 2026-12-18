@@ -72,7 +72,7 @@ const G=[
 ["Instagram memorialization","https://help.instagram.com/264154560391256","Family can ask Instagram to memorialize or remove the account."],
 ["Password manager emergency access","","Most password managers let a trusted person request access after a waiting period. Set it up in yours."],
 ["Deceased Do Not Contact list","https://www.ims-dm.com/cgi/ddnc.php","Your executor can take your name off direct-marketing lists."],
-["Credit bureaus","https://www.experian.com/freeze/center.html","Your executor should notify Equifax, Experian and TransUnion, which flag the file as deceased and stop new credit in your name."]
+["Credit bureaus",[["Equifax","https://www.equifax.com/personal/education/mobile-articles/-/learn/mobile-faq-reporting-death/"],["Experian","https://www.experian.com/blogs/ask-experian/how-to-notify-experian-that-someone-has-died/"],["TransUnion","https://www.transunion.com/blog/credit-advice/reporting-a-death-to-tu"]],"Your executor should notify Equifax, Experian and TransUnion, which flag the file as deceased and stop new credit in your name."]
 ];
 const ST={"":"Not checked",clear:"Not listed",found:"Found",sent:"Requested",gone:"Removed"};
 const ALL=[...B,...W,...A];
@@ -239,7 +239,7 @@ function plan(){const P=S.plan,p=S.profile;
  const ws=wishes();const brk=B.filter(x=>["found","sent","gone"].includes((S.items[x.id]||{}).s)).map(x=>x.n);
  const qs=QS.map(g=>g.g.toUpperCase()+"\n"+g.items.map(it=>`  ${it.q}\n    ${qans(it)||"[not answered]"}`).join("\n")).join("\n\n");
  return `SPELLS FOR COMING FORTH BY DAY\nLast instructions for my data body\n${p.name||"[Your name]"}, written ${fmt(today())}\n\n${qs}\n\nALREADY SET UP\n${done.map(d=>"  - "+d).join("\n")||"  - nothing yet"}\n\nACCOUNT BY ACCOUNT\n${ws.map(r=>`  - ${r.x.n}: ${WV[r.v]}${r.note?" ("+r.note+")":""}`).join("\n")||"  - no choices made yet"}\n\nANYTHING ELSE\n${P.wish||"  - nothing"}\n\nDATA BROKERS THAT HELD MY INFORMATION\n${brk.map(d=>"  - "+d).join("\n")||"  - none recorded"}\n\nSTEPS FOR MY DATA STEWARD\n${STEPS.map((s,i)=>`  ${i+1}. ${s}`).join("\n")}`}
-function renderGone(){$("golist").innerHTML=G.map(([n,u,d],i)=>`<div class="item"><label class="check"><input type="checkbox" data-g="${i}" ${S.plan["g"+i]?"checked":""}> <span><b>${esc(n)}</b><br><span class="mute">${esc(d)}</span></span></label>${u?`<div class="row"><a class="btn" href="${u}" target="_blank" rel="noopener">Set it up</a></div>`:""}</div>`).join("");
+function renderGone(){$("golist").innerHTML=G.map(([n,u,d],i)=>`<div class="item"><label class="check"><input type="checkbox" data-g="${i}" ${S.plan["g"+i]?"checked":""}> <span><b>${esc(n)}</b><br><span class="mute">${esc(d)}</span></span></label>${u?`<div class="row">${(Array.isArray(u)?u:[["Set it up",u]]).map(([l,h])=>`<a class="btn" href="${h}" target="_blank" rel="noopener">${esc(l)}</a>`).join("")}</div>`:""}</div>`).join("");
  renderQs();
  const w=S.plan.w||{};
  $("wishes").innerHTML=A.map(x=>{const r=w[x.id]||{};return `<div class="wish"><b>${esc(x.n)}</b><select data-w="${x.id}" aria-label="${esc(x.n)}"><option value="">No account</option>${Object.entries(WV).map(([k,l])=>`<option value="${k}" ${r.v===k?"selected":""}>${l}</option>`).join("")}</select><input data-wn="${x.id}" value="${esc(r.note||"")}" placeholder="Note, e.g. who gets it" aria-label="Note for ${esc(x.n)}"></div>`}).join("");

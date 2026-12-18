@@ -74,7 +74,7 @@ const G=[
 ["Deceased Do Not Contact list","https://www.ims-dm.com/cgi/ddnc.php","Your executor can take your name off direct-marketing lists."],
 ["Credit bureaus",[["Equifax","https://www.equifax.com/personal/education/mobile-articles/-/learn/mobile-faq-reporting-death/"],["Experian","https://www.experian.com/blogs/ask-experian/how-to-notify-experian-that-someone-has-died/"],["TransUnion","https://www.transunion.com/blog/credit-advice/reporting-a-death-to-tu"]],"Your executor should notify Equifax, Experian and TransUnion, which flag the file as deceased and stop new credit in your name."]
 ];
-const ST={"":"Not checked",clear:"Not listed",found:"Found",sent:"Requested",gone:"Removed"};
+const ST={"":"Not checked",clear:"Not listed",found:"Found",sent:"In progress",gone:"Removed"};
 const ALL=[...B,...W,...A];
 let S={profile:{},consent:false,items:{},plan:{}};
 const $=id=>document.getElementById(id);
@@ -160,13 +160,13 @@ function renderLedger(){
  $("tally").innerHTML=`${g} of ${ALL.length} <b>traces <s>removed</s></b>`;
  if(!window.__lit){window.__lit=1;setTimeout(wake,200)}
 }
-function statusBtns(x){const it=S.items[x.id]||{};const opts=x.kind==="acct"?[["clear","No account"],["sent","Deletion requested"],["gone","Deleted"]]:x.kind==="web"||x.kind==="breach"?[["clear","Nothing found"],["found","Found something"],["sent","In progress"],["gone","Done"]]:[["clear","Not listed"],["found","Found"],["sent","Requested"],["gone","Removed"]];
+function statusBtns(x){const it=S.items[x.id]||{};const opts=x.kind==="acct"?[["clear","No account"],["sent","In progress"],["gone","Deleted"]]:x.kind==="web"||x.kind==="breach"?[["clear","Nothing found"],["found","Found something"],["sent","In progress"],["gone","Done"]]:[["clear","Not listed"],["found","Found"],["sent","In progress"],["gone","Removed"]];
  return `<div class="status" role="group" aria-label="Your status for ${esc(x.n)}"><span class="rl">Status:</span><div class="seg">${opts.map(([v,l])=>`<button data-set="${x.id}" data-v="${v}"${x.kind==="acct"&&v==="clear"?" data-na":""} aria-pressed="${it.s===v}">${l}</button>`).join("")}</div></div>
  <div class="when">${it.s?`${esc(x.kind==="acct"&&it.s==="clear"?"No account":ST[it.s])} on ${esc(fmt(it.d))}`:""}${due(it)?` <span class="due">· ${days(it.d)} days ago, check again</span>`:""}</div>`}
 function gate(){return S.consent?"":`<p class="note">Confirm on the <a href="#you">You</a> page that this is your own information to unlock the searches.</p>`}
 let F="all";
 function renderBrokers(){
- const fs=[["all","All"],["p1","Biggest brokers"],["todo","Not checked yet"],["found","Found"],["sent","Requested"],["due","Check again"]];
+ const fs=[["all","All"],["p1","Biggest brokers"],["todo","Not checked yet"],["found","Found"],["sent","In progress"],["due","Check again"]];
  $("flt").innerHTML=fs.map(([v,l])=>`<button data-f="${v}" aria-pressed="${F===v}">${l}</button>`).join("");
  const rows=B.filter(x=>{const it=S.items[x.id]||{};return F==="all"||(F==="p1"&&x.p===1)||(F==="todo"&&!it.s)||(F==="due"&&due(it))||it.s===F});
  $("list").innerHTML=gate()+(rows.length?rows.map(x=>`<div class="item" id="i-${x.id}"><h3>${esc(x.n)}${x.p===1?' <span class="tag hot">Biggest</span>':""}</h3>

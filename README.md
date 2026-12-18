@@ -2,7 +2,7 @@
 
 **Dylan Gauthier, 2026** · [lastrites.xyz](https://lastrites.xyz)
 
-> We are roughly 8 billion souls, most of whom live beside a digital shadow, a data body that is kept alive in
+> We are 8 billion souls, most of whom live beside a digital shadow, a data body that is kept alive in
 > data centers, on server farms, and can be bought and sold by brokers and harvesters. *Last Rites* is a tool to
 > explore where your data body is housed, a space to reflect on what we want to preserve, and a prompt to set your
 > data free when you pass.

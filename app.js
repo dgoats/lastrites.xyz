@@ -38,7 +38,7 @@ const B=[
 {id:"zoominfo",n:"ZoomInfo",a:"ZI",p:2,find:"https://privacyrequest.zoominfo.com/remove/verify",opt:"https://privacyrequest.zoominfo.com/remove/verify",s:["Check whether they hold your email; they send a code to remove it."]}
 ];
 const W=[
-{id:"g-results",n:"Google: Results about you",a:"GGL",kind:"web",opt:"https://support.google.com/websearch/answer/12719076",s:["Sign in to Google and turn on Results about you. It watches search for your phone, email and address and lets you ask for removal."]},
+{id:"g-results",n:"Google: Results about you",a:"GGL",kind:"web",opt:"https://support.google.com/websearch/answer/12719076",s:["Sign in to Google and turn on Results about you. Google will then alert you when your phone number, email or home address shows up in its search results, and you can ask it to remove those results. This hides them from Google but doesn’t delete them from the sites themselves."]},
 {id:"g-search",n:"Search yourself on the open web",a:"WEB",kind:"web",q:true,s:["Run these searches and note any page that shows your address, phone or email."]},
 {id:"bing",n:"Bing removal",a:"BNG",kind:"web",opt:"https://www.microsoft.com/en-ca/concern/bing",s:["Report pages that expose your contact details."]},
 {id:"hibp",n:"Have I Been Pwned",a:"HIBP",kind:"breach",opt:"https://haveibeenpwned.com",s:["Check each of your email addresses for breaches.","For every breached service: change that password, turn on two-factor sign-in, and close the account if you don't use it."]},

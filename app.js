@@ -430,7 +430,7 @@ function urnSVG(P,n,t,o){o=o||{};const u="u"+(urnN++);const c=200,{mw,bw,by,fw,f
  if(o.bare)return shape;
  return `${o.forFile?`<rect width="400" height="640" fill="#ffffff"/>`:""}${shape}
  ${(()=>{const t="Traces of data from "+(o.name||"unknown"),fs=Math.min(22,370/(t.length*.48));return `<text x="200" y="524" text-anchor="middle" font-family="${serif}" font-size="${fs.toFixed(1)}" fill="${ink}">${esc(t)}</text>`})()}
- <text x="200" y="552" text-anchor="middle" font-family="${serif}" font-size="16" font-style="italic" fill="${ink}" opacity=".7">${esc(n===t?"wholly laid to rest":`${n} of ${t} traces erased`)}</text>
+ <text x="200" y="552" text-anchor="middle" font-family="${serif}" font-size="16" font-style="italic" fill="${ink}" opacity=".7">${esc(n===t?"wholly laid to rest":`${n} of ${t} traces removed`)}</text>
  ${o.dates?`<text x="200" y="580" text-anchor="middle" font-family="${serif}" font-size="13" fill="${ink}" opacity=".55">${esc(o.dates)}</text>`:""}
  <text x="200" y="614" text-anchor="middle" font-family="${serif}" font-size="12" letter-spacing="2" fill="${ink}" opacity=".45">LAST RITES</text>`}
 function myUrn(forFile){const gone=ALL.filter(x=>(S.items[x.id]||{}).s==="gone").sort((a,b)=>((S.items[a.id].d||"")<(S.items[b.id].d||"")?-1:1));const n=gone.length;

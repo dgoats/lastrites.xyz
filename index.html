@@ -137,6 +137,7 @@ footer{border-top:1px solid var(--line)}
 .epi{margin:16px 0 24px;padding-left:16px;border-left:3px solid var(--acc)}.epi p{max-width:30ch;text-wrap:balance;font-family:"Instrument Serif",Georgia,serif;font-size:clamp(24px,4vw,30px);line-height:1.2;margin:0 0 6px}.epi footer{font-size:14px;color:var(--mute)}
 .faq details{border-top:1px solid var(--line);margin:0;padding:4px 0}.faq summary{font-weight:600;font-size:17px;gap:12px;list-style:none}.faq summary::-webkit-details-marker{display:none}.faq summary::after{content:"+";margin-left:auto;font-size:22px;font-weight:400;color:var(--acc)}.faq details[open] summary::after{content:"\2212"}.faq details p,.faq details ul{margin:0 0 12px}
 details{margin-top:16px}summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
+.pv{margin-top:14px}.pv>summary.btn{display:inline-flex;list-style:none}.pv>summary::-webkit-details-marker{display:none}.pv[open]>summary{margin-bottom:12px}
 /* the register as a honeycomb: app.js places each hexagon */
 .ledger{position:relative;margin-top:20px}
 .cell{all:unset;box-sizing:border-box;cursor:pointer;position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:13px;line-height:1.15;color:var(--bg);padding:0;--hs:color-mix(in srgb,var(--bg) 22%,var(--ink));--hf:transparent}
@@ -262,7 +263,7 @@ details{margin-top:16px}summary{cursor:pointer;min-height:44px;display:flex;alig
 
 <section id="v-gone" class="band" hidden><div class="wrap">
  <h2>Post-Mortem</h2>
- <p>What happens to our data bodies when our physical selves transition? The Dead Souls (2020) project began here, exploring how our data bodies outlive us, and how they are kept by companies that profit from them. Set up a transition plan, add it to your will or living trust documents, and leave a note for whomever will handle your affairs.</p>
+ <p>What happens to our data bodies when our physical selves transition? The Dead Souls (2020) project began here, exploring how our data bodies outlive us, and how companies profit from them. Here you can start to write up a transition plan for selective or total data body erasure, add it to your will or living trust documents, and leave a note for whomever will handle your affairs. Consider it a burial rite imbued with power, a spell for coming forth by day.</p>
  <div id="golist"></div>
  <div id="qs"></div>
  <h3 style="margin-top:28px">Account by account</h3>
@@ -275,8 +276,8 @@ details{margin-top:16px}summary{cursor:pointer;min-height:44px;display:flex;alig
  <p>Your instructions here will not be saved. Download them as a PDF with your urn on the cover, print it, sign it, and keep it with your will. Give a copy to the person you trust with the future stewardship of your data body.</p>
  <div class="row"><button class="pri" id="dl-pdf">Download last instructions (PDF)</button><button id="cp-plan">Copy as text</button></div>
  <p class="note" id="pdf-note"></p>
- <details><summary>Preview the text</summary><pre id="plan"></pre></details>
- <p class="row" style="margin-top:20px"><a class="btn pri" href="#web">Next: start removing your data</a> <a href="#faq">Read Doing this safely first</a></p>
+ <details class="pv"><summary class="btn">Preview the text</summary><pre id="plan"></pre></details>
+ <p class="row" style="margin-top:20px"><a class="btn pri" href="#web">Next: start removing your data</a></p>
 </div></section>
 
 <section id="v-urn" class="band" hidden><div class="wrap urnwrap">

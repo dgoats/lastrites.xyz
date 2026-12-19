@@ -66,9 +66,9 @@ const A=[
 ["dropbox","Dropbox","DBX","https://www.dropbox.com/account/delete"]
 ].map(([id,n,a,opt])=>({id:"acc-"+id,n,a,kind:"acct",opt}));
 const G=[
-["Apple Legacy Contact","https://support.apple.com/en-us/102631","Choose who can reach your iCloud data after you die. On iPhone: Settings, your name, Sign-In & Security, Legacy Contact."],
+["Apple Legacy Contact","https://support.apple.com/en-us/102631","Decide who should be able to access your iCloud data after you die. On iPhone: Settings, your name, Sign-In & Security, Legacy Contact."],
 ["Google Inactive Account Manager","https://myaccount.google.com/inactive","Decide what happens to your Google account after months of silence: who is told, what they get, and whether it is deleted."],
-["Facebook legacy contact or deletion","https://www.facebook.com/help/1568013990080948","Name a legacy contact, or ask for your account to be deleted when Facebook learns you've died."],
+["Facebook legacy contact or deletion","https://www.facebook.com/help/1568013990080948","Name a legacy contact, or ask for your account to be deleted when Facebook is informed of your death."],
 ["Instagram memorialization","https://help.instagram.com/264154560391256","Family can ask Instagram to memorialize or remove the account."],
 ["Password manager emergency access","","Most password managers let a trusted person request access after a waiting period. Set it up in yours."],
 ["Deceased Do Not Contact list","https://www.ims-dm.com/cgi/ddnc.php","Your executor can take your name off direct-marketing lists."],
@@ -212,12 +212,12 @@ const QS=[
  {g:"When",items:[
   {id:"forgot",t:"c",q:"When should you be forgotten?",h:"When your profiles, memorials and public traces should come down.",o:TL,say:v=>"Take down my profiles, memorials and public traces "+TLTXT[v]},
   {id:"del",t:"c",q:"When should your data be deleted?",h:"When the data that companies, brokers and archives hold on you should be erased.",o:TL,say:v=>"Erase the data that companies, brokers and archives hold on me "+TLTXT[v]}]},
- {g:"What remains",items:[
+ {g:"What can remain",items:[
   {id:"keep",t:"t",q:"Is there anything to keep, such as photos, writing or recordings? Who gets it?",ph:"What to keep, and who should receive it."},
   {id:"msgs",t:"c",q:"Should your messages be read, or deleted unread?",o:[["read","They may be read"],["some","Only by the people they were written to"],["unread","Delete them unread"]]},
   {id:"last",t:"c",q:"Is there one last public post?",o:[["yes","Yes, post the words below"],["none","No last post, only silence"]]},
   {id:"lastpost",t:"t",q:"Your last post, if any",ph:"Write it exactly as it should appear."},
-  {id:"devices",t:"c",q:"What becomes of your phone, laptop and other devices?",o:[["wipe","Wipe them and give them to charity"],["kin","Give them to my next of kin to decide"],["other","Follow the instruction below"]]},
+  {id:"devices",t:"c",q:"What do you want to do with your phone, laptop and other devices?",o:[["wipe","Wipe them and give them to charity"],["kin","Give them to my next of kin to decide"],["other","Follow the instruction below"]]},
   {id:"devnote",t:"t",q:"Other instructions for your devices",ph:"Anything to save first, or how they should be handled."}]},
  {g:"Who keeps watch",items:[
   {id:"exec",t:"i",q:"Who is your data steward?",h:"The person you trust to carry this out, usually your executor."},

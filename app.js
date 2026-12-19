@@ -70,8 +70,8 @@ const G=[
 ["Google Inactive Account Manager","https://myaccount.google.com/inactive","Decide what happens to your Google account after months of silence: who is told, what they get, and whether it is deleted."],
 ["Facebook legacy contact or deletion","https://www.facebook.com/help/1568013990080948","Name a legacy contact, or ask for your account to be deleted when Facebook is informed of your death."],
 ["Instagram memorialization","https://help.instagram.com/264154560391256","Family can ask Instagram to memorialize or remove the account."],
-["Password manager emergency access","","Most password managers let a trusted person request access after a waiting period. Set it up in yours."],
-["Deceased Do Not Contact list","https://www.ims-dm.com/cgi/ddnc.php","Your executor can take your name off direct-marketing lists."],
+["Password manager emergency access","","Most password managers let a trusted person request access after a waiting period."],
+["Deceased Do Not Contact list","https://www.ims-dm.com/cgi/ddnc.php","Your executor should take your name off direct-marketing lists."],
 ["Credit bureaus",[["Equifax","https://www.equifax.com/personal/education/mobile-articles/-/learn/mobile-faq-reporting-death/"],["Experian","https://www.experian.com/blogs/ask-experian/how-to-notify-experian-that-someone-has-died/"],["TransUnion","https://www.transunion.com/blog/credit-advice/reporting-a-death-to-tu"]],"Your executor should notify Equifax, Experian and TransUnion, which flag the file as deceased and stop new credit in your name."]
 ];
 const ST={"":"Not checked",clear:"Not listed",found:"Found",sent:"In progress",gone:"Removed"};
@@ -248,8 +248,8 @@ function plan(){const P=S.plan,p=S.profile;
  const done=G.filter((g,i)=>P["g"+i]).map(g=>g[0]);
  const ws=wishes();const brk=B.filter(x=>["found","sent","gone"].includes((S.items[x.id]||{}).s)).map(x=>x.n);
  const qs=QS.map(g=>g.g.toUpperCase()+"\n"+g.items.map(it=>`  ${it.q}\n    ${qans(it)||"[not answered]"}`).join("\n")).join("\n\n");
- return `SPELLS FOR COMING FORTH BY DAY\nLast instructions for my data body\n${p.name||"[Your name]"}, written ${fmt(today())}\n\n${qs}\n\nALREADY SET UP\n${done.map(d=>"  - "+d).join("\n")||"  - nothing yet"}\n\nACCOUNT BY ACCOUNT\n${ws.map(r=>`  - ${r.x.n}: ${WV[r.v]}${r.note?" ("+r.note+")":""}`).join("\n")||"  - no choices made yet"}\n\nANYTHING ELSE\n${P.wish||"  - nothing"}\n\nDATA BROKERS THAT HELD MY INFORMATION\n${brk.map(d=>"  - "+d).join("\n")||"  - none recorded"}\n\nSTEPS FOR MY DATA STEWARD\n${STEPS.map((s,i)=>`  ${i+1}. ${s}`).join("\n")}`}
-function renderGone(){$("golist").innerHTML=G.map(([n,u,d],i)=>`<div class="item"><label class="check"><input type="checkbox" data-g="${i}" ${S.plan["g"+i]?"checked":""}> <span><b>${esc(n)}</b><br><span class="mute">${esc(d)}</span></span></label>${u?`<div class="row">${(Array.isArray(u)?u:[["Set it up",u]]).map(([l,h])=>`<a class="btn" href="${h}" target="_blank" rel="noopener">${esc(l)}</a>`).join("")}</div>`:""}</div>`).join("");
+ return `SPELLS FOR COMING FORTH BY DAY\nLast instructions for my data body\n${p.name||"[Your name]"}, written ${fmt(today())}\n\n${qs}\n\nACCOUNT LEGACY SETTINGS ALREADY SET UP\n${done.map(d=>"  - "+d).join("\n")||"  - nothing yet"}\n\nACCOUNT BY ACCOUNT\n${ws.map(r=>`  - ${r.x.n}: ${WV[r.v]}${r.note?" ("+r.note+")":""}`).join("\n")||"  - no choices made yet"}\n\nANYTHING ELSE\n${P.wish||"  - nothing"}\n\nDATA BROKERS THAT HELD MY INFORMATION\n${brk.map(d=>"  - "+d).join("\n")||"  - none recorded"}\n\nSTEPS FOR MY DATA STEWARD\n${STEPS.map((s,i)=>`  ${i+1}. ${s}`).join("\n")}`}
+function renderGone(){$("golist").innerHTML=G.map(([n,u,d],i)=>`<div class="item"><label class="check"><input type="checkbox" data-g="${i}" ${S.plan["g"+i]?"checked":""}> <span><b>${esc(n)}</b><br><span class="mute">${esc(d)}</span></span></label>${u?`<div class="row">${(Array.isArray(u)?u:[["Set it up",u]]).map(([l,h])=>`<a class="btn sm" href="${h}" target="_blank" rel="noopener">${esc(l)}</a>`).join("")}</div>`:""}</div>`).join("");
  renderQs();
  const w=S.plan.w||{};
  $("wishes").innerHTML=A.map(x=>{const r=w[x.id]||{};return `<div class="wish"><b>${esc(x.n)}</b><select data-w="${x.id}" aria-label="${esc(x.n)}"><option value="">No account</option>${Object.entries(WV).map(([k,l])=>`<option value="${k}" ${r.v===k?"selected":""}>${l}</option>`).join("")}</select><input data-wn="${x.id}" value="${esc(r.note||"")}" placeholder="Note, e.g. who gets it" aria-label="Note for ${esc(x.n)}"></div>`}).join("");
@@ -481,7 +481,7 @@ $("dl-pdf").addEventListener("click",async()=>{
   head("Who I am");para(name||"Name: ____________________");para("Date: "+fmt(today()));
   const qa=(q,a)=>{doc.setFont("times","italic");doc.setFontSize(11);for(const ln of doc.splitTextToSize(asc(q),W-2*M)){if(y>H-M){doc.addPage();y=M}doc.text(ln,M,y);y+=14}para(a||"____________________");y+=6};
   QS.forEach(g=>{head(g.g);g.items.forEach(it=>{if(it.id==="lastpost"&&qv("last")==="none")return;if(it.id==="devnote"&&!qv("devnote")&&qv("devices")!=="other")return;qa(it.q,qans(it));if(it.id==="pw")para("This document holds no passwords.",10)})});
-  head("Already set up");const done=G.filter((g,i)=>P["g"+i]).map(g=>g[0]);(done.length?done:["Nothing yet"]).forEach(d=>para("-  "+d));
+  head("Account legacy settings already set up");const done=G.filter((g,i)=>P["g"+i]).map(g=>g[0]);(done.length?done:["Nothing yet"]).forEach(d=>para("-  "+d));
   head("Account by account");const ws=wishes();(ws.length?ws.map(r=>`${r.x.n}: ${WV[r.v]}${r.note?" ("+r.note+")":""}`):["No choices made"]).forEach(d=>para("-  "+d));
   if(P.wish){head("Anything else");para(P.wish)}
   const brk=B.filter(x=>["found","sent","gone"].includes((S.items[x.id]||{}).s)).map(x=>x.n);

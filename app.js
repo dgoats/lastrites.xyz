@@ -213,7 +213,7 @@ const QS=[
   {id:"forgot",t:"c",q:"When should you be forgotten?",h:"When your profiles, memorials and public traces should come down.",o:TL,say:v=>"Take down my profiles, memorials and public traces "+TLTXT[v]},
   {id:"del",t:"c",q:"When should your data be deleted?",h:"When the data that companies, brokers and archives hold on you should be erased.",o:TL,say:v=>"Erase the data that companies, brokers and archives hold on me "+TLTXT[v]}]},
  {g:"What can remain",items:[
-  {id:"keep",t:"t",q:"Is there anything to keep, such as photos, writing or recordings? Who gets it?",ph:"What to keep, and who should receive it."},
+  {id:"keep",t:"t",q:"Is there anything to keep, such as photos, writing or recordings? Who gets it?",ph:"What do you want to keep? Who should keep it?"},
   {id:"msgs",t:"c",q:"Should your messages be read, or deleted unread?",o:[["read","They may be read"],["some","Only by the people they were written to"],["unread","Delete them unread"]]},
   {id:"last",t:"c",q:"Is there one last public post?",o:[["yes","Yes, post the words below"],["none","No last post, silence is golden"]]},
   {id:"lastpost",t:"t",q:"Your last post, if any",ph:"Write it exactly as it should appear."},

@@ -215,23 +215,24 @@ const QS=[
  {g:"What can remain",items:[
   {id:"keep",t:"t",q:"Is there anything to keep, such as photos, writing or recordings? Who gets it?",ph:"What to keep, and who should receive it."},
   {id:"msgs",t:"c",q:"Should your messages be read, or deleted unread?",o:[["read","They may be read"],["some","Only by the people they were written to"],["unread","Delete them unread"]]},
-  {id:"last",t:"c",q:"Is there one last public post?",o:[["yes","Yes, post the words below"],["none","No last post, only silence"]]},
+  {id:"last",t:"c",q:"Is there one last public post?",o:[["yes","Yes, post the words below"],["none","No last post, silence is golden"]]},
   {id:"lastpost",t:"t",q:"Your last post, if any",ph:"Write it exactly as it should appear."},
   {id:"devices",t:"c",q:"What do you want to do with your phone, laptop and other devices?",o:[["wipe","Wipe them and give them to charity"],["kin","Give them to my next of kin to decide"],["other","Follow the instruction below"]]},
   {id:"devnote",t:"t",q:"Other instructions for your devices",ph:"Anything to save first, or how they should be handled."}]},
- {g:"Who keeps watch",items:[
+ {g:"Who will keep watch",items:[
   {id:"exec",t:"i",q:"Who is your data steward?",h:"The person you trust to carry this out, usually your executor."},
   {id:"backup",t:"i",q:"Who is the backup?"},
   {id:"never",t:"i",q:"Is there anyone who should never have access?"},
   {id:"pw",t:"i",q:"Where are your passwords kept?",h:"Write where they are, never the passwords themselves.",ph:"Where they can be found."}]},
- {g:"How it's done",items:[
+ {g:"How should it be done",items:[
   {id:"pace",t:"c",q:"Should deletion happen all at once, or fade gradually?",o:[["once","All at once"],["fade","Gradually, platform by platform"]]},
   {id:"memfirst",t:"c",q:"Should profiles be memorialized first, then deleted on your timeline?",o:[["yes","Memorialize first"],["no","Delete without memorializing"]]},
   {id:"ai",t:"c",q:"Can your data be used for AI training or research after your death?",o:[["never","Never"],["anon","Anonymized only"],["yes","Yes"]]},
-  {id:"clone",t:"c",q:"Can anyone make a voice clone, chatbot or griefbot of you?",o:[["no","No one, ever"],["consent","Only with my steward's consent"],["yes","Yes"]]}]},
- {g:"Ritual",items:[
+  {id:"clone",t:"c",q:"Do you consent to anyone making a voice clone, hologram, chatbot or griefbot of you?",o:[["no","No one, ever"],["consent","Only with my steward's consent"],["yes","Yes"]]}]},
+ {g:"Rituals",items:[
   {id:"epitaph",t:"t",q:"Is there an epitaph or eulogy to print with your urn?",ph:"A line or two for the cover of this document."},
-  {id:"tell",t:"i",q:"Who should be told when the forgetting is complete?"}]}];
+  {id:"tell",t:"i",q:"Who should be told when the forgetting is complete?"},
+  {id:"ritual",t:"t",q:"Is there a ritual you would like performed?",ph:"Write one up, or describe what you have decided."}]}];
 const qk=id=>id==="exec"||id==="pw"?id:"q_"+id;
 const qv=id=>S.plan[qk(id)]||"";
 function qans(it){const v=qv(it.id);if(!v)return "";if(it.t!=="c")return v;if(it.say)return it.say(v);const o=it.o.find(x=>x[0]===v);return o?o[1]:""}

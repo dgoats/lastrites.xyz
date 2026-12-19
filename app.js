@@ -298,6 +298,7 @@ function resetAll(b){if(b.dataset.arm!=="1"){b.dataset.arm="1";b.textContent="Ta
 $("forget").addEventListener("click",e=>resetAll(e.currentTarget));
 $("golist").addEventListener("change",e=>{const g=e.target.dataset.g;if(g==null)return;S.plan["g"+g]=e.target.checked;save();renderPlanOnly()});
 [["g-wish","wish"]].forEach(([id,k])=>$(id).addEventListener("input",e=>{S.plan[k]=e.target.value;save();renderPlanOnly()}));
+$("pv-plan").addEventListener("click",e=>{const p=$("plan"),o=p.hidden;p.hidden=!o;e.currentTarget.setAttribute("aria-expanded",o);e.currentTarget.textContent=o?"Hide the text":"Preview the text"});
 $("cp-plan").addEventListener("click",async()=>{try{await navigator.clipboard.writeText($("plan").textContent);toast("Plan copied")}catch(e){toast("Couldn't copy")}});
 /* downloads: a plain browser download, made on this device */
 const dl={save:async({filename,data})=>{const u=URL.createObjectURL(data),a=document.createElement("a");a.href=u;a.download=filename;a.rel="noopener";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)}};

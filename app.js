@@ -472,8 +472,8 @@ $("dl-pdf").addEventListener("click",async()=>{
   doc.addImage(cv.toDataURL("image/png"),"PNG",(W-300)/2,130,300,480);
   let cy=636;const ep=qv("epitaph");if(ep){doc.setFont("times","italic");doc.setFontSize(13);for(const ln of doc.splitTextToSize(asc(ep),W-2*M-40).slice(0,3)){doc.text(ln,W/2,cy,{align:"center"});cy+=17}doc.setFont("times","normal")}
   cy=Math.max(cy+8,684);doc.setFontSize(12);doc.text(asc("Written "+fmt(today())),W/2,cy,{align:"center"});
-  doc.text(asc("To be opened by: "+(P.exec||"____________________")),W/2,cy+18,{align:"center"});
-  doc.setFontSize(9);doc.splitTextToSize("This is not a power of attorney, which ends at death. Name this document in your will so that your executor, as your data steward, can carry it out.",W-2*M).forEach((ln,i)=>doc.text(ln,W/2,746+i*11,{align:"center"}));
+  const bl="____________________";[["To be opened by: ",qv("exec")],["To be read by: ",qv("backup")],["To be shared with: ",""]].forEach(([k,v],i)=>doc.text(asc(k+((v||"").trim()||bl)),W/2,cy+17+i*15,{align:"center"}));
+  const dy=Math.max(752,cy+60);doc.setFontSize(9);doc.splitTextToSize("This is not a power of attorney, which ends at death. Name this document in your will so that your executor, as your data steward, can carry it out.",W-2*M).forEach((ln,i)=>doc.text(ln,W/2,dy+i*11,{align:"center"}));
   doc.addPage();y=M;
   const head=t=>{if(y>H-M-60){doc.addPage();y=M}y+=10;doc.setFont("times","bold");doc.setFontSize(15);doc.text(asc(t),M,y);y+=20};
   const para=(t,sz)=>{doc.setFont("times","normal");doc.setFontSize(sz||12);for(const ln of doc.splitTextToSize(asc(t),W-2*M)){if(y>H-M){doc.addPage();y=M}doc.text(ln,M,y);y+=(sz||12)*1.35}};

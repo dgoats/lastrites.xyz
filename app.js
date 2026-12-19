@@ -232,7 +232,7 @@ const QS=[
  {g:"Rituals",items:[
   {id:"epitaph",t:"t",q:"Is there an epitaph or eulogy to print with your urn?",ph:"A line or two for the cover of this document."},
   {id:"tell",t:"i",q:"Who should be told when the forgetting is complete?"},
-  {id:"ritual",t:"t",q:"Is there a ritual you would like performed?",ph:"Write one up, or describe what you have decided."}]}];
+  {id:"ritual",t:"t",q:"Is there a ritual you would like performed?",ph:"Write one up, if you’d like."}]}];
 const qk=id=>id==="exec"||id==="pw"?id:"q_"+id;
 const qv=id=>S.plan[qk(id)]||"";
 function qans(it){const v=qv(it.id);if(!v)return "";if(it.t!=="c")return v;if(it.say)return it.say(v);const o=it.o.find(x=>x[0]===v);return o?o[1]:""}

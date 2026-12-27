@@ -32,7 +32,7 @@ Critical Art Ensemble's term (Ars Electronica, 1995).
 
 More of Dylan's work: [dylangauthier.info](https://dylangauthier.info)
 
-Published by [Minor Islands, LLC](https://minorislands.work/).
+Published by [Minor Islands](https://minorislands.work/).
 
 ## Privacy
 
